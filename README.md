@@ -6,7 +6,7 @@ One project, four parts. SkilLab turns any skill into something every agent can 
 |---|---|---|
 | [SkilLab-hub](https://github.com/spiderth0n/SkilLab-hub) | `hub/` | **Converts.** Stores and lints skills, and converts them out to other agents' formats (Claude, Cursor, Codex, Gemini, MCP and more). |
 | [SkilLab-test](https://github.com/spiderth0n/SkilLab-test) | `test/` | **Validates.** Lints skills and scores them against the golden set before they ship. |
-| [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS) | `skills/` | **Supplies and heals.** 534 skills in four tiers (handy, coding, architecture, sentinel), and the sentinel healers repair broken output. |
+| [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS) | `skills/` | **Supplies and heals.** 1,334 skills in four tiers (handy, coding, architecture, sentinel), and the sentinel healers repair broken output. |
 | [SkilLab-Router](https://github.com/spiderth0n/SkilLab-Router) | `router/` | **Orchestrates.** Picks the right skill for each request and runs it on the model you choose, with 9 providers and keys kept on your machine. |
 
 ## How it fits together
