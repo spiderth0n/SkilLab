@@ -1,0 +1,12 @@
+[submodule "hub"]
+	path = hub
+	url = https://github.com/spiderth0n/SkilLab-hub.git
+[submodule "test"]
+	path = test
+	url = https://github.com/spiderth0n/SkilLab-test.git
+[submodule "skills"]
+	path = skills
+	url = https://github.com/spiderth0n/SkilLab-SKILLS.git
+[submodule "router"]
+	path = router
+	url = https://github.com/spiderth0n/SkilLab-Router.git
