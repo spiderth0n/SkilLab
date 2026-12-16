@@ -10,3 +10,6 @@
 [submodule "router"]
 	path = router
 	url = https://github.com/spiderth0n/SkilLab-Router.git
+[submodule "firebox"]
+	path = firebox
+	url = https://github.com/spiderth0n/SkilLab-Firebox.git
