@@ -1,16 +1,12 @@
 [submodule "hub"]
 	path = hub
 	url = https://github.com/spiderth0n/SkilLab-hub.git
-	ignore = untracked
 [submodule "test"]
 	path = test
 	url = https://github.com/spiderth0n/SkilLab-test.git
-	ignore = untracked
 [submodule "skills"]
 	path = skills
 	url = https://github.com/spiderth0n/SkilLab-SKILLS.git
-	ignore = untracked
 [submodule "router"]
 	path = router
 	url = https://github.com/spiderth0n/SkilLab-Router.git
-	ignore = untracked

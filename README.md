@@ -24,12 +24,12 @@ Every part works for any agent on any OS: as a CLI, a Python library, an MCP ser
 ```bash
 git clone --recurse-submodules https://github.com/spiderth0n/SkilLab.git
 cd SkilLab
-./install.sh                     # creates .venv and installs router, hub, test and skills
+./install.sh                     # creates .venv, installs router, hub and test, plus the skills dependencies
 . .venv/bin/activate
 skillab-router route "Write a cold email to a new sales lead"
 ```
 
-That runs on the built-in fake model, so you don't need any API keys. The router finds `skills/` on its own. Set `SKILLAB_SKILLS_PATH` only to use a skills checkout somewhere else. On Windows, run the same `pip install -e router -e hub -e test -e skills` steps inside a venv.
+That runs on the built-in fake model, so you don't need any API keys. The router finds `skills/` on its own. Set `SKILLAB_SKILLS_PATH` only to use a skills checkout somewhere else. On Windows, run the same `pip install -e router -e hub -e test` steps inside a venv.
 
 To use a real model, set the provider first, for example `export SKILLAB_ROUTER_PROVIDER=ollama:qwen2.5:1.5b`.
 
