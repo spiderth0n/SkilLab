@@ -8,6 +8,7 @@ One project, four parts. SkilLab turns any skill into something every agent can 
 | [SkilLab-test](https://github.com/spiderth0n/SkilLab-test) | `test/` | **Validates.** Lints skills and scores them against the golden set before they ship. |
 | [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS) | `skills/` | **Supplies and heals.** 1,334 skills in four tiers (handy, coding, architecture, sentinel), and the sentinel healers repair broken output. |
 | [SkilLab-Router](https://github.com/spiderth0n/SkilLab-Router) | `router/` | **Orchestrates.** Picks the right skill for each request and runs it on the model you choose, with 9 providers and keys kept on your machine. |
+| [SkilLab-Firebox](https://github.com/spiderth0n/SkilLab-Firebox) | `firebox/` | **Sandboxes.** Optional `runtime: firebox` for the router: one Firecracker microVM per skill run (adapted from MIT-licensed pyro), MalSkill scan inside the VM, keys kept on the host. |
 
 ## How it fits together
 
