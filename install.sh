@@ -9,5 +9,6 @@ pip install -q --upgrade pip
 pip install -q -e router -e hub -e test
 # skills/ is data plus its dependencies (pyyaml, jsonschema); don't install it as a package, which would write skills/*.egg-info
 pip install -q $(python3 -c "import tomllib; print(' '.join(tomllib.load(open('skills/pyproject.toml','rb'))['project'].get('dependencies', [])))")
+pip install -q pytest  # so the router, hub and test suites run straight after install
 rm -rf skills/*.egg-info
 echo "SkilLab installed. Next: . .venv/bin/activate && skillab-router route \"Write a cold email to a new sales lead\""
