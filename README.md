@@ -4,7 +4,7 @@ One project, four parts. SkilLab turns any skill into something every agent can 
 
 | Part | Folder | What it does |
 |---|---|---|
-| [SkilLab-hub](https://github.com/spiderth0n/SkilLab-hub) | `hub/` | **Converts.** Takes a skill from any format and turns it into the standard SkilLab skill format. |
+| [SkilLab-hub](https://github.com/spiderth0n/SkilLab-hub) | `hub/` | **Converts.** Stores and lints skills, and converts them out to other agents' formats (Claude, Cursor, Codex, Gemini, MCP and more). |
 | [SkilLab-test](https://github.com/spiderth0n/SkilLab-test) | `test/` | **Validates.** Lints skills and scores them against the golden set before they ship. |
 | [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS) | `skills/` | **Supplies and heals.** 534 skills in four tiers (handy, coding, architecture, sentinel), and the sentinel healers repair broken output. |
 | [SkilLab-Router](https://github.com/spiderth0n/SkilLab-Router) | `router/` | **Orchestrates.** Picks the right skill for each request and runs it on the model you choose, with 9 providers and keys kept on your machine. |
@@ -15,18 +15,25 @@ One project, four parts. SkilLab turns any skill into something every agent can 
 any skill ──> hub (convert) ──> test (validate) ──> SKILLS (supply + heal) ──> Router (orchestrate) ──> your agent
 ```
 
-A skill comes in through **hub**. **test** passes it only if it beats the golden-set threshold. It then lives in **SKILLS**, where sentinel healers watch for drift. **Router** matches each request to a skill and runs it on OpenAI, Anthropic, xAI/Grok, Gemini, Emergent, Ollama, Cloudflare, Friday or a fake model.
+**hub** stores a skill and converts it out to whichever agent format you need. **test** passes it only if it beats the golden-set threshold. It then lives in **SKILLS**, where sentinel healers watch for drift. **Router** matches each request to a skill and runs it on OpenAI, Anthropic, xAI/Grok, Gemini, Emergent, Ollama, Cloudflare, Friday or a fake model.
 
 Every part works for any agent on any OS: as a CLI, a Python library, an MCP server or an HTTP API. Each one also suggests what you can do next.
 
-## Get started
+## Quickstart
 
 ```bash
 git clone --recurse-submodules https://github.com/spiderth0n/SkilLab.git
 cd SkilLab
+./install.sh                     # creates .venv and installs router, hub, test and skills
+. .venv/bin/activate
+skillab-router route "Write a cold email to a new sales lead"
 ```
 
-Then open the README in the folder you need. **Next:** convert a skill with `hub/`, gate it with `test/`, browse `skills/`, or route a request with `router/`.
+That runs on the built-in fake model, so you don't need any API keys. The router finds `skills/` on its own. Set `SKILLAB_SKILLS_PATH` only to use a skills checkout somewhere else. On Windows, run the same `pip install -e router -e hub -e test -e skills` steps inside a venv.
+
+To use a real model, set the provider first, for example `export SKILLAB_ROUTER_PROVIDER=ollama:qwen2.5:1.5b`.
+
+**Next:** convert a skill with `skillab-hub add <skill folder>` and `skillab-hub convert <name> --to cursor`, check it with `skillab-test lint <skill folder>`, or route a request with `skillab-router route`.
 
 ## Quality gates
 
