@@ -8,7 +8,7 @@ kept as they were. Nothing is merged to main.
 | Repo | Branch | Base (main head) | Head |
 |---|---|---|---|
 | [SkilLab](https://github.com/spiderth0n/SkilLab/tree/SkilLabV1) (root) | `SkilLabV1` | 4184537 | see the latest commit on `SkilLabV1` |
-| [SkilLab-Router](https://github.com/spiderth0n/SkilLab-Router/tree/SkilLab-Router-V1) | `SkilLab-Router-V1` | cf816a1 | 093437a |
+| [SkilLab-Router](https://github.com/spiderth0n/SkilLab-Router/tree/SkilLab-Router-V1) | `SkilLab-Router-V1` | cf816a1 | 94e1cfa |
 | [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS/tree/SkilLab-SKILLS-V1) | `SkilLab-SKILLS-V1` | b95790f | 950e29b (CI trigger commit) |
 | [SkilLab-hub](https://github.com/spiderth0n/SkilLab-hub/tree/SkilLab-hub-V1) | `SkilLab-hub-V1` | a15b8c8 | af089b2 |
 | [SkilLab-test](https://github.com/spiderth0n/SkilLab-test/tree/SkilLab-test-V1) | `SkilLab-test-V1` | 69fbc6c | 69fbc6c |
