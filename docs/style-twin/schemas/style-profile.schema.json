@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/spiderth0n/SkilLab/docs/style-twin/schemas/style-profile.schema.json",
+  "title": "StyleProfile",
+  "description": "Style-only profile built by SkilLab-modulator from opted-in style signals. Skeleton, on SkilLabV1.",
+  "type": "object",
+  "required": [
+    "profile_id",
+    "traits",
+    "conflicts",
+    "sources",
+    "runtime_policy",
+    "schema_version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile_id": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Opted-in source ids that contributed."
+    },
+    "runtime_policy": {
+      "enum": [
+        "off",
+        "suggest-only",
+        "apply-with-confirm",
+        "auto-apply-in-scope"
+      ]
+    },
+    "traits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "value",
+          "confidence"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "naming",
+              "comments",
+              "commit_voice",
+              "error_handling",
+              "abstractions",
+              "formatting",
+              "test_style",
+              "prompting"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "description": "Short derived label, never verbatim private content."
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "support": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "alternatives": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "values",
+          "sources"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

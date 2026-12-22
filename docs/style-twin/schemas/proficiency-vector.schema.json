@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/spiderth0n/SkilLab/docs/style-twin/schemas/proficiency-vector.schema.json",
+  "title": "ProficiencyVector",
+  "description": "Named proficiency dimensions scored 0..1 with per-dimension confidence, plus the deciphered prompting level. Skeleton, on SkilLabV1.",
+  "type": "object",
+  "required": [
+    "scores",
+    "confidence",
+    "prompting_level"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scores": {
+      "$ref": "#/$defs/dims"
+    },
+    "confidence": {
+      "$ref": "#/$defs/dims"
+    },
+    "prompting_level": {
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ]
+    }
+  },
+  "$defs": {
+    "dims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prompting",
+        "coding",
+        "writing",
+        "review",
+        "testing",
+        "architecture"
+      ],
+      "properties": {
+        "prompting": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "coding": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "writing": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "review": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "testing": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "architecture": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}

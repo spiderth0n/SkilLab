@@ -1,21 +1,28 @@
 [submodule "hub"]
 	path = hub
 	url = https://github.com/spiderth0n/SkilLab-hub.git
+	branch = SkilLab-hub-V1
 [submodule "test"]
 	path = test
 	url = https://github.com/spiderth0n/SkilLab-test.git
+	branch = SkilLab-test-V1
 [submodule "skills"]
 	path = skills
 	url = https://github.com/spiderth0n/SkilLab-SKILLS.git
+	branch = SkilLab-SKILLS-V1
 [submodule "router"]
 	path = router
 	url = https://github.com/spiderth0n/SkilLab-Router.git
+	branch = SkilLab-Router-V1
 [submodule "firebox"]
 	path = firebox
 	url = https://github.com/spiderth0n/SkilLab-Firebox.git
+	branch = SkilLab-Firebox-V1
 [submodule "firecracker"]
 	path = firecracker
 	url = https://github.com/spiderth0n/SkilLab-Firecracker.git
+	branch = SkilLab-Firecracker-V1
 [submodule "malskill"]
 	path = malskill
 	url = https://github.com/spiderth0n/SkilLab-MalSkill.git
+	branch = SkilLab-MalSkill-V1

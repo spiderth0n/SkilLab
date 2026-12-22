@@ -38,6 +38,10 @@ To use a real model, set the provider first, for example `export SKILLAB_ROUTER_
 
 **Next:** convert a skill with `skillab-hub add <skill folder>` and `skillab-hub convert <name> --to cursor`, check it with `skillab-test lint <skill folder>`, or route a request with `skillab-router route`.
 
+## Style-twin pipeline (skeleton, on SkilLabV1)
+
+The style-twin pipeline learns your working style from conversations and past work you explicitly opt in, shows it to you for review, and turns what you confirm into a local draft custom skill. Capture and modulator live in [`styletwin/`](styletwin/); see [docs/style-twin/README.md](docs/style-twin/README.md) and the [guardrails](docs/style-twin/guardrails.md). The V1 branch of every repo is listed in [docs/V1-BRANCHES.md](docs/V1-BRANCHES.md).
+
 ## Quality gates
 
 Every part runs CI on every OS. A nightly test runs against a real model, and the golden-set gate holds 20 skills to a 72.0 baseline. The [SkilLab Project board](https://github.com/users/spiderth0n/projects/2) tracks the gate status.
