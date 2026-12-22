@@ -1,6 +1,7 @@
 # Style-twin pipeline
 
-**Status: skeleton, on SkilLabV1.** Interfaces, dataclasses, sample-data stubs and a few unit tests only.
+**Status: on SkilLabV1.** Capture now reads real sources (Router, hub, SkilLab-test, local git, SupTools outputs)
+through their existing HTTP/CLI surfaces; sample data is kept only behind `--sample` and in tests.
 Nothing here is merged to main, published or packaged.
 
 The style-twin pipeline learns *how you work* (your style, not your content) from conversations and past work
@@ -9,7 +10,7 @@ that routes like any other SkilLab skill.
 
 | Step | Where it lives | Branch | What it does |
 |---|---|---|---|
-| 1. SkilLab-capture | root `styletwin/capture/` | `SkilLabV1` | Reads only sources you opted in, through stub adapters for the existing MCP/HTTP doors (Router, hub, test, supporting tools), and extracts typed style signals with provenance. |
+| 1. SkilLab-capture | root `styletwin/capture/` | `SkilLabV1` | Reads only sources and items you opted in and listed, through real adapters for the existing HTTP/CLI doors (Router, hub, test, supporting tools), and extracts typed style signals with provenance. |
 | 2. SkilLab-modulator | root `styletwin/modulator/` | `SkilLabV1` | Builds a Style Profile (traits with confidence) and a Proficiency Vector, lists style conflicts, and proposes ranked candidate skills. |
 | 3. Router dashboard step | SkilLab-Router `skillab_router/styletwin.py`, `/v1/style-twin/...`, `skillab-router style-twin`, MCP tools, `/app/style-twin.html` | `SkilLab-Router-V1` | Shows the style summary, the deciphered prompting level and the ranked skills; lets you confirm or edit before packaging. |
 | 4. Custom package flow | SkilLab-hub `skillab_hub/styletwin_package.py` | `SkilLab-hub-V1` | Turns the confirmed skills and profile into a local draft skill (`SKILL.md` + `skill.yaml`) that becomes routable. Local draft only. |
@@ -42,13 +43,36 @@ flowchart LR
 5. **Package.** The hub writes a local draft of the custom skill. It does not publish, open pull requests or
    import into SkilLab-SKILLS. Real packaging and release stay paused until the owner says otherwise.
 
-## Try the skeleton
+## Capture sources (real reads)
+
+Capture reads only through surfaces that already exist. It uses the Python standard library (`urllib`) and
+local CLI calls, and never sends tokens.
+
+| Source id | Real read surface | Consent scope entries (items you share) |
+|---|---|---|
+| `router-conversations` | Router HTTP `GET /v1/sessions/{id}` (shared sessions) and `GET /v1/audit-log` (routing decisions keep the request text). Base URL: `--router-url`, `$SKILLAB_STYLETWIN_ROUTER_URL`, default `http://127.0.0.1:8788`. Sessions are readable later only if the Router persists them (`SKILLAB_ROUTER_PERSIST=1`); audit-log entries persist regardless. A Router that requires `SKILLAB_ROUTER_TOKEN` is reported as unreachable. | `session/<id>`, `audit/<seq>`, `audit/session/<id>` |
+| `hub-skills` | hub CLI `skillab-hub --json show <name>` (same data as MCP `get_skill`), or a local draft folder from `skillab-hub style-twin-draft`. Library: `$SKILLAB_STYLETWIN_HUB_HOME`, CLI: `$SKILLAB_HUB_BIN`. | `skill/<name>[@version]`, `draft:<dir>` |
+| `test-runs` | SkilLab-test CLI `skillab-test show <run> --json` (same data as MCP `get_result`). Runs home: `$SKILLAB_STYLETWIN_TEST_HOME`, CLI: `$SKILLAB_TEST_BIN`. | `run/<run-id>` |
+| `local-git` | `git log` / `git show` (read-only) of local repository paths the consent names; commit messages plus added lines. `.env` and secret-looking files in a commit are skipped. | `<repo-path>` (its last 20 commits), `<repo-path>#<commit>` |
+| `supporting-tools` | Selected SupTools output files by path, for example Notewell notes. Notewell's CLI has no read command for one note, so the note file is read directly. | `<file-path>`, `notewell:<vault-root>#<note>` |
+
+The MCP servers of Router, hub and test expose the same reads as these HTTP/CLI doors; capture uses HTTP and the
+CLIs so it stays stdlib-only and needs no running MCP client.
+
+If a source is unreachable, it is listed under `unavailable` with the reason, the other sources are still read,
+and sample data is never substituted. Items that do not exist, or that are refused (secret files), are listed
+under `missing`.
+
+## Try it
 
 ```bash
-python -m styletwin sources
-python -m styletwin opt-in router-conversations
-python -m styletwin opt-in local-git --scope commit/abc1234
+python -m styletwin capture sources --check          # list sources, how to name items, reachability
+python -m styletwin opt-in router-conversations --scope session/shared-chat
+python -m styletwin opt-in local-git --scope ~/projects/my-repo
+python -m styletwin capture                          # real reads, only listed items
+python -m styletwin capture --consent ./shared-consent.json
 python -m styletwin modulate
+python -m styletwin capture --sample                 # the skeleton's sample data, only when asked
 python -m pytest -q tests
 ```
 

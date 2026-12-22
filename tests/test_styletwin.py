@@ -22,7 +22,7 @@ def _audit_off(monkeypatch, tmp_path):
 
 
 def test_nothing_captured_by_default(tmp_path):
-    res = capture(ConsentStore(tmp_path))
+    res = capture(ConsentStore(tmp_path), sample=True)
     assert res["count"] == 0 and res["sources_read"] == []
     assert all(s["reason"] == "not opted in" for s in res["skipped"])
 
@@ -30,12 +30,12 @@ def test_nothing_captured_by_default(tmp_path):
 def test_opt_in_scope_and_revoke(tmp_path):
     store = ConsentStore(tmp_path)
     store.grant("local-git", scope=["commit/abc1234"])
-    res = capture(store)
+    res = capture(store, sample=True)
     assert res["sources_read"] == ["local-git"]
     assert {s["provenance"]["item_ref"] for s in res["signals"]} == {"commit/abc1234"}
     assert all(s["provenance"]["consent_id"] for s in res["signals"])
     assert store.revoke("local-git")
-    assert capture(store)["count"] == 0
+    assert capture(store, sample=True)["count"] == 0
 
 
 def test_unknown_signal_kind_rejected():
@@ -47,7 +47,7 @@ def test_modulate_profile_vector_candidates(tmp_path):
     store = ConsentStore(tmp_path)
     for sid in ("router-conversations", "hub-skills", "test-runs", "local-git"):
         store.grant(sid)
-    sig = capture(store)["signals"]
+    sig = capture(store, sample=True)["signals"]
     res = modulate(sig)
     p, v = res["style_profile"], res["proficiency_vector"]
     assert p["traits"] and all(0 <= t["confidence"] <= 1 for t in p["traits"])

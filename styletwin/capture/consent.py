@@ -36,8 +36,16 @@ class ConsentRecord:
     def active(self) -> bool:
         return self.revoked_at is None
 
-    def covers(self, item_ref: str) -> bool:
-        return self.active and (not self.scope or item_ref in self.scope)
+    def covers(self, item_ref: str, sample: bool = False) -> bool:
+        """Deny by default: only items listed in the scope are covered.
+
+        Sample mode keeps the skeleton rule that an empty scope means every sample item.
+        """
+        if not self.active:
+            return False
+        if sample and not self.scope:
+            return True
+        return item_ref in self.scope
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -46,9 +54,10 @@ class ConsentRecord:
 class ConsentStore:
     """JSON file of consent records under the local style-twin home."""
 
-    def __init__(self, home: str | Path | None = None):
+    def __init__(self, home: str | Path | None = None, path: str | Path | None = None):
+        """home: state dir holding consent.json. path: an explicit consent file (CLI --consent)."""
         self.home = Path(home).expanduser() if home else default_home()
-        self.path = self.home / "consent.json"
+        self.path = Path(path).expanduser() if path else self.home / "consent.json"
 
     def records(self) -> list[ConsentRecord]:
         if not self.path.exists():
