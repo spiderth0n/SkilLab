@@ -18,7 +18,7 @@ One project, seven parts. SkilLab turns any skill into something every agent can
 any skill ──> hub (convert) ──> test (validate) ──> SKILLS (supply + heal) ──> Router (orchestrate) ──> your agent
 ```
 
-**hub** stores a skill and converts it out to whichever agent format you need. **test** passes it only if it beats the golden-set threshold. It then lives in **SKILLS**, where sentinel healers watch for drift. **Router** matches each request to a skill and runs it on OpenAI, Anthropic, xAI/Grok, Gemini, Emergent, Ollama, Cloudflare, Friday or a fake model.
+**hub** stores a skill and converts it out to whichever agent format you need. **test** passes it only if it beats the golden-set threshold. It then lives in **SKILLS**, where sentinel healers watch for drift. **Router** matches each request to a skill and runs it on OpenAI, Anthropic, xAI/Grok, Gemini, Emergent, Ollama, Cloudflare, Ved or a fake model.
 
 Every part works for any agent on any OS: as a CLI, a Python library, an MCP server or an HTTP API. Each one also suggests what you can do next.
 
