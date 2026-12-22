@@ -106,6 +106,10 @@ def capture(store: ConsentStore, source_ids: list[str] | None = None, *, sample:
         if source_ok:
             read.append(sid)
 
+    from .store import consent_ids_of, store_signals
+
+    consent_ids = sorted({active[sid].consent_id for sid in read})
+    cached = store_signals(store.home, [s.to_dict() for s in signals], consent_ids) if consent_ids else 0
     status = "ok" if not unavailable else ("partial" if read else "unavailable")
     record(CAPTURE_EVENT, outcome=status, step="capture", mode=mode, sources_read=len(read),
            items_read=items_read, signals=len(signals), skipped=len(skipped), unavailable=len(unavailable),
@@ -113,4 +117,5 @@ def capture(store: ConsentStore, source_ids: list[str] | None = None, *, sample:
     return {"status": status, "mode": mode, "sources_read": read, "items_read": items_read, "skipped": skipped,
             "unavailable": unavailable, "missing": missing,
             "signals": [s.to_dict() for s in signals], "count": len(signals),
+            "consent_ids": consent_ids_of([s.to_dict() for s in signals]), "cached_signal_files": cached,
             "next_options": next_options("capture")}

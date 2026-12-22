@@ -15,7 +15,17 @@
 - **Shared only.** Sources and items not named in an active consent are never contacted or read. Real adapters
   do not enumerate sources; only listed items are known.
 - **Revocation.** `python -m styletwin revoke <source>` marks the record revoked, and later captures skip that
-  source. Deleting signals already captured under a revoked consent is a TODO in the skeleton.
+  source, and deletes everything stored under that source's consent ids:
+  - **cached signals**: each capture keeps a local copy of its derived signals, one file per consent id, in
+    `<home>/signals/<consent_id>.json`;
+  - **saved profiles**: profiles written with `modulate --out FILE` are registered in `<home>/artifacts.json`
+    with the consent ids they were built from, and are deleted;
+  - **Router review state**: the saved review state (`<home>/review.json` or `$SKILLAB_STYLETWIN_STATE`) is
+    deleted if it holds a profile loaded from that consent. A running Router notices and falls back to the
+    sample.
+  Another consent's files are left alone. The purge is logged as `style_twin_consent_revoked` with
+  `details.step = "purge"` and counts only. A new opt-in that replaces an earlier consent for the same source
+  purges the replaced consent the same way. Files you copied elsewhere yourself are not tracked.
 - **Stored locally** in `~/.skillab/styletwin/consent.json` (or `$SKILLAB_STYLETWIN_HOME`). Never synced or uploaded.
 - Granting and revoking consent are written to the existing audit log.
 
@@ -60,6 +70,8 @@ Every key step is written to the **existing** local audit log (the audit-log Sen
 | Consent revoked | `style_twin_consent_revoked` |
 | Capture run (real or sample; refused, ok, partial or unavailable) | `style_twin_profile_generated` with `details.step = "capture"` |
 | Profile generated | `style_twin_profile_generated` |
+| Profile loaded into the Router dashboard | `style_twin_profile_generated` with `details.step = "dashboard_load"` |
+| Stored data deleted on revoke | `style_twin_consent_revoked` with `details.step = "purge"` (counts only) |
 | User confirmed or edited | `style_twin_reviewed` |
 | Package requested | `style_twin_package_requested` |
 

@@ -54,6 +54,7 @@ def modulate(signals: list[dict[str, Any]]) -> dict[str, Any]:
            conflicts=len(conflicts), signals=len(signals))
     from .. import next_options
 
-    return {"status": "skeleton", "style_profile": profile.to_dict(), "proficiency_vector": prof.to_dict(),
+    consent_ids = sorted({(s.get("provenance") or {}).get("consent_id") for s in signals} - {None, ""})
+    return {"status": "skeleton", "style_profile": profile.to_dict(), "consent_ids": consent_ids, "proficiency_vector": prof.to_dict(),
             "style_summary": profile.summary(), "prompting_level": prof.prompting_level,
             "candidates": [c.to_dict() for c in cands], "next_options": next_options("modulate")}

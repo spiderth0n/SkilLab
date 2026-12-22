@@ -38,7 +38,9 @@ flowchart LR
    short derived labels (for example `naming = snake_case`) with provenance (source id, item ref, consent id).
 3. **Modulate.** `python -m styletwin modulate` produces the Style Profile and Proficiency Vector
    (schemas in [`schemas/`](schemas/)), per-trait confidence, style conflicts and ranked candidate skills.
-4. **Review.** The Router dashboard step shows the summary, prompting level and ranked skills. You accept or
+   `modulate --out profile.json` writes that output to a file the Router can load directly.
+4. **Review.** The Router dashboard step loads that file (or shows the built-in sample until one is loaded), saves
+   the review state locally so it survives a restart, and shows the summary, prompting level and ranked skills. You accept or
    reject skills and edit traits.
 5. **Package.** The hub writes a local draft of the custom skill. It does not publish, open pull requests or
    import into SkilLab-SKILLS. Real packaging and release stay paused until the owner says otherwise.
@@ -71,7 +73,8 @@ python -m styletwin opt-in router-conversations --scope session/shared-chat
 python -m styletwin opt-in local-git --scope ~/projects/my-repo
 python -m styletwin capture                          # real reads, only listed items
 python -m styletwin capture --consent ./shared-consent.json
-python -m styletwin modulate
+python -m styletwin modulate --out profile.json      # write the modulator output for the Router dashboard
+skillab-router style-twin load --profile profile.json
 python -m styletwin capture --sample                 # the skeleton's sample data, only when asked
 python -m pytest -q tests
 ```

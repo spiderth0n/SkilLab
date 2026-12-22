@@ -79,12 +79,16 @@ class ConsentStore:
         from ..audit import record
 
         recs = self.records()
+        replaced = []
         for r in recs:
             if r.source_id == source_id and r.active:
                 r.revoked_at = _now()  # a new grant replaces the old scope
+                replaced.append(r.consent_id)
         rec = ConsentRecord(source_id=source_id, scope=list(scope or []), purpose=purpose)
         recs.append(rec)
         self._save(recs)
+        if replaced:  # the replaced consent's captured signals and derived files go too
+            self._purge(replaced, source_id)
         record("style_twin_consent_granted", outcome="granted", source_id=source_id, consent_id=rec.consent_id,
                scope_size=len(rec.scope))
         return rec
@@ -94,12 +98,26 @@ class ConsentStore:
 
         recs = self.records()
         hit = False
+        revoked: list[str] = []
         for r in recs:
-            if r.source_id == source_id and r.active:
-                r.revoked_at = _now()
-                hit = True
+            if r.source_id == source_id:
+                if r.active:
+                    r.revoked_at = _now()
+                    hit = True
+                revoked.append(r.consent_id)  # every consent id this source ever had
         if hit:
             self._save(recs)
             record("style_twin_consent_revoked", outcome="revoked", source_id=source_id)
-        # TODO: also delete signals captured under the revoked consent (data deletion on revoke).
+        if revoked:
+            self.last_purge = self._purge(revoked, source_id)
         return hit
+
+    def _purge(self, consent_ids: list[str], source_id: str) -> dict[str, int]:
+        """Delete signals and derived artifacts captured under these consent ids; audited with counts only."""
+        from ..audit import record
+        from .store import purge_consent
+
+        counts = purge_consent(self.home, consent_ids)
+        record("style_twin_consent_revoked", outcome="purged", step="purge", source_id=source_id,
+               consent_ids=len(consent_ids), **counts)
+        return counts

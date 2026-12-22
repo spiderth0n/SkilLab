@@ -6,7 +6,7 @@
     python -m styletwin opt-in <source> --scope ITEM [ITEM ...]
     python -m styletwin revoke <source>
     python -m styletwin capture [--consent FILE] [--source ID ...] [--router-url URL] [--sample]
-    python -m styletwin modulate [--consent FILE] [--sample]
+    python -m styletwin modulate [--consent FILE] [--sample] [--out profile.json]
     python -m styletwin schema                  # print the JSON Schema paths
 """
 
@@ -69,6 +69,8 @@ def main(argv: list[str] | None = None) -> int:
     _add_capture_opts(p)
     p = sub.add_parser("modulate")
     _add_capture_opts(p)
+    p.add_argument("--out", help="also write the modulator output to this JSON file, ready for the Router "
+                                 "dashboard (skillab-router style-twin load --profile FILE)")
     sub.add_parser("schema")
     a = ap.parse_args(argv)
     consent_file = getattr(a, "consent", None)
@@ -92,13 +94,28 @@ def main(argv: list[str] | None = None) -> int:
             out["note"] = "No items listed: real capture denies this source by default. Re-run with --scope <item>."
         _emit(out)
     elif a.cmd == "revoke":
+        store.last_purge = None
         ok = store.revoke(a.source)
-        _emit({"revoked": ok, "source": a.source, "next_options": ["python -m styletwin consent"]})
+        _emit({"revoked": ok, "source": a.source, "deleted": store.last_purge,
+               "note": "Signals cached under this source's consent, saved profiles built from them and the "
+                       "Router review state loaded from them are deleted.",
+               "next_options": ["python -m styletwin consent"]})
     elif a.cmd in ("capture", "modulate"):
         cap = capture(store, a.sources, sample=a.sample, router_url=a.router_url)
         if a.cmd == "modulate":
             res = modulate(cap["signals"])
             res["capture"] = {k: cap[k] for k in ("status", "mode", "sources_read", "skipped", "unavailable", "count")}
+            if a.out and cap["status"] != "refused":
+                from .capture.store import atomic_write_json, register_profile
+
+                out_path = Path(a.out).expanduser()
+                atomic_write_json(out_path, res)
+                register_profile(store.home, out_path, res["style_profile"]["profile_id"], res["consent_ids"])
+                res["written_to"] = str(out_path)
+                res["next_options"] = [f"skillab-router style-twin load --profile {out_path}",
+                                      "POST /v1/style-twin/profile with this file's JSON", *res["next_options"]]
+            elif a.out:
+                res["written_to"] = None
             _emit(res)
         else:
             _emit(cap)
