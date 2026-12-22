@@ -1,6 +1,6 @@
 # SkilLab
 
-One project, five parts. SkilLab turns any skill into something every agent can use, checks that it works, keeps it healthy, and sends each request to the right skill and model.
+One project, seven parts. SkilLab turns any skill into something every agent can use, checks that it works, keeps it healthy, and sends each request to the right skill and model.
 
 | Part | Folder | What it does |
 |---|---|---|
@@ -9,6 +9,8 @@ One project, five parts. SkilLab turns any skill into something every agent can 
 | [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS) | `skills/` | **Supplies and heals.** 1,335 skills in four tiers (handy, coding, architecture, sentinel), and the sentinel healers repair broken output. |
 | [SkilLab-Router](https://github.com/spiderth0n/SkilLab-Router) | `router/` | **Orchestrates.** Picks the right skill for each request and runs it on the model you choose, with 9 providers and keys kept on your machine. |
 | [SkilLab-Firebox](https://github.com/spiderth0n/SkilLab-Firebox) | `firebox/` | **Sandboxes.** Optional `runtime: firebox` for the router: one Firecracker microVM per skill run (adapted from MIT-licensed pyro), MalSkill scan inside the VM, keys kept on the host. |
+| [SkilLab-MalSkill](https://github.com/spiderth0n/SkilLab-MalSkill) | `malskill/` | **Screens.** Static gate that scans a skill's prompt, code, tool calls and MCP configs for malicious intent before import or execution; the library operator's **Fix it** keeps a clean replacement and quarantines the original. |
+| [SkilLab-Firecracker](https://github.com/spiderth0n/SkilLab-Firecracker) | `firecracker/` | **Contains.** Optional `runtime: firecracker` for the router: one throwaway Firecracker microVM per skill run, with its own kernel, deny-by-default egress and keys kept on the host (Linux + KVM). |
 
 ## How it fits together
 

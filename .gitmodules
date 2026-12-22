@@ -13,3 +13,9 @@
 [submodule "firebox"]
 	path = firebox
 	url = https://github.com/spiderth0n/SkilLab-Firebox.git
+[submodule "firecracker"]
+	path = firecracker
+	url = https://github.com/spiderth0n/SkilLab-Firecracker.git
+[submodule "malskill"]
+	path = malskill
+	url = https://github.com/spiderth0n/SkilLab-MalSkill.git
