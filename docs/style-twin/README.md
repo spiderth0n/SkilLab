@@ -42,7 +42,7 @@ flowchart LR
 4. **Review.** The Router dashboard step loads that file (or shows the built-in sample until one is loaded), saves
    the review state locally so it survives a restart, and shows the summary, prompting level and ranked skills. You accept or
    reject skills and edit traits.
-5. **Package.** The hub writes a local draft of the custom skill. It does not publish, open pull requests or
+5. **Package.** If the skill mix passes the Balance check and a delay is set, the hub writes a local draft of the custom skill. It does not publish, open pull requests or
    import into SkilLab-SKILLS. Real packaging and release stay paused until the owner says otherwise.
 
 ## Capture sources (real reads)

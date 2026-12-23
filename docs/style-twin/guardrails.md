@@ -84,3 +84,10 @@ marked with `details.step = "capture"`, so the Router audit-log event list stays
 
 The custom package flow writes a **local draft** only. It does not publish, open pull requests or import
 anything into SkilLab-SKILLS. Real packaging and release are paused until the owner says otherwise.
+
+Two checks run before a draft is written, in the Router and again in the hub, and neither can be switched off:
+
+- **Balance** refuses a selection whose tier mix leans too far one way. Its limits can be changed.
+- **P-Delay** needs a delay above 0 ms. Without one there is no draft.
+
+A refused request is logged as `style_twin_package_requested` with the outcome `refused`.

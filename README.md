@@ -6,11 +6,15 @@ One project, seven parts. SkilLab turns any skill into something every agent can
 |---|---|---|
 | [SkilLab-hub](https://github.com/spiderth0n/SkilLab-hub) | `hub/` | **Converts.** Stores and lints skills, and converts them out to other agents' formats (Claude, Cursor, Codex, Gemini, MCP and more). |
 | [SkilLab-test](https://github.com/spiderth0n/SkilLab-test) | `test/` | **Validates.** Lints skills and scores them against the golden set before they ship. |
-| [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS) | `skills/` | **Supplies and heals.** 1,375 skills in four tiers (handy, coding, architecture, sentinel), and the sentinel healers repair broken output. |
+| [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS) | `skills/` | **Supplies and heals.** 1,376 skills in four tiers (handy, coding, architecture, sentinel), and the sentinel healers repair broken output. |
 | [SkilLab-Router](https://github.com/spiderth0n/SkilLab-Router) | `router/` | **Orchestrates.** Picks the right skill for each request and runs it on the model you choose, with 9 providers and keys kept on your machine. |
 | [SkilLab-Firebox](https://github.com/spiderth0n/SkilLab-Firebox) | `firebox/` | **Sandboxes.** Optional `runtime: firebox` for the router: one Firecracker microVM per skill run (adapted from MIT-licensed pyro), MalSkill scan inside the VM, keys kept on the host. |
 | [SkilLab-MalSkill](https://github.com/spiderth0n/SkilLab-MalSkill) | `malskill/` | **Screens.** Static gate that scans a skill's prompt, code, tool calls and MCP configs for malicious intent before import or execution; the library operator's **Fix it** keeps a clean replacement and quarantines the original. |
 | [SkilLab-Firecracker](https://github.com/spiderth0n/SkilLab-Firecracker) | `firecracker/` | **Contains.** Optional `runtime: firecracker` for the router: one throwaway Firecracker microVM per skill run, with its own kernel, deny-by-default egress and keys kept on the host (Linux + KVM). |
+
+## Why I built it this way
+
+I would rather curate skills than collect them, and I care more about whether a set is balanced than about how big it is. I also build in a delay on purpose, because the delay is what turns software from something you install into something you work with. The AI Twin comes from the same idea: it should read how a person needs an intelligent response, not just what is required.
 
 ## How it fits together
 
@@ -46,12 +50,14 @@ The style-twin pipeline learns your working style from conversations and past wo
 
 Two independent skills in the V1 library, wired into SkilLab-Router on `SkilLab-Router-V1`:
 
-- **P-Delay (Professional Delay)**, `p-delay`, handy tier: a configurable pause before a skill runs. Benefits: a considered response reads as more deliberate; pacing makes gaps read as natural when the system is busy; the pause is a throttle and backpressure window that spreads out bursts and helps avoid quota or rate-limit exhaustion (it does not restore tokens). Defaults: handy 400 ms, coding 800 ms, architecture 1500 ms, sentinel 1500 ms; overrides per skill, per request and from the style-twin delay preference; `SKILLAB_PDELAY=off` turns it off.
+- **P-Delay (Professional Delay)**, `p-delay`, handy tier: a configurable pause before a skill runs. Benefits: a considered response reads as more deliberate; pacing makes gaps read as natural when the system is busy; the pause is a throttle and backpressure window that spreads out bursts and helps avoid quota or rate-limit exhaustion (it does not restore tokens). Defaults: handy 400 ms, coding 800 ms, architecture 1500 ms, sentinel 1500 ms; overrides per skill, per request and from the style-twin delay preference; `SKILLAB_PDELAY=off` turns it off. A style-twin package must have its own delay value, and packaging stops without one.
 - **Skimmer**, `skimmer`, Sentinel tier: skims a prompt down to the user's own keywords, keeping their order and wording, adding nothing; it can use personal keyword patterns from a style-twin profile.
 
 Both are opt-in and can be chained (Skimmer then P-Delay) with `SKILLAB_CHAIN_SKIMMER_PDELAY=1`. Details: SkilLab-Router README, sections "P-Delay (Professional Delay)", "Skimmer" and "Combining Skimmer and P-Delay".
 
 **Polyglot** (`polyglot`, Handy tier) lets you write in your own language: it detects the language, works on a standardized English prompt, shows that prompt in a confirmation line in your language and translates the reply back. Off by default: `SKILLAB_POLYGLOT=on`, or `route --polyglot`. The chain Polyglot, then Skimmer, then P-Delay: `SKILLAB_CHAIN_POLYGLOT_SKIMMER_PDELAY=1`. Details: SkilLab-Router README, section "Polyglot".
+
+**Balance** (`balance`, architecture tier) judges the mix of tiers in a set of skills against your style-twin proficiency vector and suggests a corrective mix when, say, coding crowds out everything else. Before a skill runs it only advises, and it is off by default: `SKILLAB_BALANCE=on`, or `route --balance`. On a style-twin package it always runs, and a mix that leans too far one way is not packaged. The proficiency scores are still placeholders, so the advice is only as good as that vector. Details: SkilLab-Router README, section "Balance".
 
 ## Quality gates
 
