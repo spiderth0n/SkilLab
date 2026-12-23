@@ -8,7 +8,7 @@ from collections import defaultdict
 from typing import Any
 
 from ..audit import record
-from .candidates import propose
+from .candidates import propose_with_note
 from .proficiency import estimate
 from .profile import StyleConflict, StyleProfile, StyleTrait
 
@@ -49,7 +49,7 @@ def modulate(signals: list[dict[str, Any]]) -> dict[str, Any]:
     pid = "sp-" + hashlib.sha256(json.dumps(signals, sort_keys=True).encode()).hexdigest()[:10]
     profile = StyleProfile(profile_id=pid, traits=traits, conflicts=conflicts, sources=sources)
     prof = estimate(signals)
-    cands = propose(profile, prof)
+    cands, note = propose_with_note(profile, prof)
     record("style_twin_profile_generated", outcome="ok", profile_id=pid, traits=len(traits),
            conflicts=len(conflicts), signals=len(signals))
     from .. import next_options
@@ -57,4 +57,6 @@ def modulate(signals: list[dict[str, Any]]) -> dict[str, Any]:
     consent_ids = sorted({(s.get("provenance") or {}).get("consent_id") for s in signals} - {None, ""})
     return {"status": "skeleton", "style_profile": profile.to_dict(), "consent_ids": consent_ids, "proficiency_vector": prof.to_dict(),
             "style_summary": profile.summary(), "prompting_level": prof.prompting_level,
-            "candidates": [c.to_dict() for c in cands], "next_options": next_options("modulate")}
+            "candidates": [c.to_dict() for c in cands],
+            **({"candidates_note": note} if note else {}),
+            "next_options": next_options("modulate")}

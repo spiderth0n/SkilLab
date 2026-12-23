@@ -37,7 +37,7 @@ flowchart LR
 2. **Capture.** `python -m styletwin capture` reads only opted-in sources, honours per-source scope, and keeps
    short derived labels (for example `naming = snake_case`) with provenance (source id, item ref, consent id).
 3. **Modulate.** `python -m styletwin modulate` produces the Style Profile and Proficiency Vector
-   (schemas in [`schemas/`](schemas/)), per-trait confidence, style conflicts and ranked candidate skills.
+   (schemas in [`schemas/`](schemas/)), per-trait confidence, style conflicts and ranked candidate skills. Candidate skills are real SkilLab-SKILLS library ids, matched from the profile's style traits against the library (the SkilLab-SKILLS checkout, or the Router's bundled skill index); when nothing matches, or no library can be read, the list is empty and candidates_note says why.
    `modulate --out profile.json` writes that output to a file the Router can load directly.
 4. **Review.** The Router dashboard step loads that file (or shows the built-in sample until one is loaded), saves
    the review state locally so it survives a restart, and shows the summary, prompting level and ranked skills. You accept or
