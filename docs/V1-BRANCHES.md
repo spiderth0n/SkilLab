@@ -8,10 +8,10 @@ kept as they were. Nothing is merged to main.
 | Repo | Branch | Base (main head) | Head |
 |---|---|---|---|
 | [SkilLab](https://github.com/spiderth0n/SkilLab/tree/SkilLabV1) (root) | `SkilLabV1` | 4184537 | see the latest commit on `SkilLabV1` |
-| [SkilLab-Router](https://github.com/spiderth0n/SkilLab-Router/tree/SkilLab-Router-V1) | `SkilLab-Router-V1` | cf816a1 | 77ae042 |
-| [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS/tree/SkilLab-SKILLS-V1) | `SkilLab-SKILLS-V1` | b95790f | e281fe1 |
-| [SkilLab-hub](https://github.com/spiderth0n/SkilLab-hub/tree/SkilLab-hub-V1) | `SkilLab-hub-V1` | a15b8c8 | 46b65fe |
-| [SkilLab-test](https://github.com/spiderth0n/SkilLab-test/tree/SkilLab-test-V1) | `SkilLab-test-V1` | 69fbc6c | e420e07 |
+| [SkilLab-Router](https://github.com/spiderth0n/SkilLab-Router/tree/SkilLab-Router-V1) | `SkilLab-Router-V1` | cf816a1 | 271c590 |
+| [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS/tree/SkilLab-SKILLS-V1) | `SkilLab-SKILLS-V1` | b95790f | 5432450 |
+| [SkilLab-hub](https://github.com/spiderth0n/SkilLab-hub/tree/SkilLab-hub-V1) | `SkilLab-hub-V1` | a15b8c8 | 41583ba |
+| [SkilLab-test](https://github.com/spiderth0n/SkilLab-test/tree/SkilLab-test-V1) | `SkilLab-test-V1` | 69fbc6c | e3bd81e |
 | [SkilLab-Ved](https://github.com/spiderth0n/SkilLab-Ved/tree/SkilLab-Ved-V1) | `SkilLab-Ved-V1` | 8e3afc9 | 8e3afc9 (not a root submodule) |
 | [SkilLab-MalSkill](https://github.com/spiderth0n/SkilLab-MalSkill/tree/SkilLab-MalSkill-V1) | `SkilLab-MalSkill-V1` | 18e1356 | 74e8d50 |
 | [SkilLab-SupTools](https://github.com/spiderth0n/SkilLab-SupTools/tree/SkilLab-SupTools-V1) | `SkilLab-SupTools-V1` | f487c3c | f487c3c (not a root submodule) |
