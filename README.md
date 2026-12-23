@@ -6,7 +6,7 @@ One project, seven parts. SkilLab turns any skill into something every agent can
 |---|---|---|
 | [SkilLab-hub](https://github.com/spiderth0n/SkilLab-hub) | `hub/` | **Converts.** Stores and lints skills, and converts them out to other agents' formats (Claude, Cursor, Codex, Gemini, MCP and more). |
 | [SkilLab-test](https://github.com/spiderth0n/SkilLab-test) | `test/` | **Validates.** Lints skills and scores them against the golden set before they ship. |
-| [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS) | `skills/` | **Supplies and heals.** 1,371 skills in four tiers (handy, coding, architecture, sentinel), and the sentinel healers repair broken output. |
+| [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS) | `skills/` | **Supplies and heals.** 1,373 skills in four tiers (handy, coding, architecture, sentinel), and the sentinel healers repair broken output. |
 | [SkilLab-Router](https://github.com/spiderth0n/SkilLab-Router) | `router/` | **Orchestrates.** Picks the right skill for each request and runs it on the model you choose, with 9 providers and keys kept on your machine. |
 | [SkilLab-Firebox](https://github.com/spiderth0n/SkilLab-Firebox) | `firebox/` | **Sandboxes.** Optional `runtime: firebox` for the router: one Firecracker microVM per skill run (adapted from MIT-licensed pyro), MalSkill scan inside the VM, keys kept on the host. |
 | [SkilLab-MalSkill](https://github.com/spiderth0n/SkilLab-MalSkill) | `malskill/` | **Screens.** Static gate that scans a skill's prompt, code, tool calls and MCP configs for malicious intent before import or execution; the library operator's **Fix it** keeps a clean replacement and quarantines the original. |
@@ -41,6 +41,15 @@ To use a real model, set the provider first, for example `export SKILLAB_ROUTER_
 ## Style-twin pipeline (skeleton, on SkilLabV1)
 
 The style-twin pipeline learns your working style from conversations and past work you explicitly opt in, shows it to you for review, and turns what you confirm into a local draft custom skill. Capture and modulator live in [`styletwin/`](styletwin/); see [docs/style-twin/README.md](docs/style-twin/README.md) and the [guardrails](docs/style-twin/guardrails.md). The V1 branch of every repo is listed in [docs/V1-BRANCHES.md](docs/V1-BRANCHES.md).
+
+## P-Delay and Skimmer (on SkilLabV1)
+
+Two independent skills in the V1 library, wired into SkilLab-Router on `SkilLab-Router-V1`:
+
+- **P-Delay (Professional Delay)**, `p-delay`, handy tier: a configurable pause before a skill runs. Benefits: a considered response reads as more deliberate; pacing makes gaps read as natural when the system is busy; the pause is a throttle and backpressure window that spreads out bursts and helps avoid quota or rate-limit exhaustion (it does not restore tokens). Defaults: handy 400 ms, coding 800 ms, architecture 1500 ms, sentinel 1500 ms; overrides per skill, per request and from the style-twin delay preference; `SKILLAB_PDELAY=off` turns it off.
+- **Skimmer**, `skimmer`, Sentinel tier: skims a prompt down to the user's own keywords, keeping their order and wording, adding nothing; it can use personal keyword patterns from a style-twin profile.
+
+Both are opt-in and can be chained (Skimmer then P-Delay) with `SKILLAB_CHAIN_SKIMMER_PDELAY=1`. Details: SkilLab-Router README, sections "P-Delay (Professional Delay)", "Skimmer" and "Combining Skimmer and P-Delay".
 
 ## Quality gates
 
