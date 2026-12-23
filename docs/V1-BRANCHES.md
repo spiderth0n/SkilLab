@@ -15,8 +15,8 @@ kept as they were. Nothing is merged to main.
 | [SkilLab-Ved](https://github.com/spiderth0n/SkilLab-Ved/tree/SkilLab-Ved-V1) | `SkilLab-Ved-V1` | 8e3afc9 | 8de1dc6 (not a root submodule) |
 | [SkilLab-MalSkill](https://github.com/spiderth0n/SkilLab-MalSkill/tree/SkilLab-MalSkill-V1) | `SkilLab-MalSkill-V1` | 18e1356 | 86f3934 |
 | [SkilLab-SupTools](https://github.com/spiderth0n/SkilLab-SupTools/tree/SkilLab-SupTools-V1) | `SkilLab-SupTools-V1` | f487c3c | 90b83c1 (not a root submodule) |
-| [SkilLab-Firebox](https://github.com/spiderth0n/SkilLab-Firebox/tree/SkilLab-Firebox-V1) | `SkilLab-Firebox-V1` | 14caf06 | 3584006 |
-| [SkilLab-Firecracker](https://github.com/spiderth0n/SkilLab-Firecracker/tree/SkilLab-Firecracker-V1) | `SkilLab-Firecracker-V1` | 9a19835 | e659dd8 |
+| [SkilLab-Firebox](https://github.com/spiderth0n/SkilLab-Firebox/tree/SkilLab-Firebox-V1) | `SkilLab-Firebox-V1` | 3584006 | 14caf06 |
+| [SkilLab-Firecracker](https://github.com/spiderth0n/SkilLab-Firecracker/tree/SkilLab-Firecracker-V1) | `SkilLab-Firecracker-V1` | e659dd8 | 9a19835 |
 
 Style-twin work: capture and modulator in root on `SkilLabV1`, the dashboard step on `SkilLab-Router-V1`, the
 custom package flow on `SkilLab-hub-V1`. See [style-twin/README.md](style-twin/README.md).
