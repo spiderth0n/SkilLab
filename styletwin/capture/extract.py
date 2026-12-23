@@ -12,6 +12,8 @@ _CAMEL = re.compile(r"\b[a-z]+(?:[A-Z][a-z0-9]+)+\b")
 _KEBAB = re.compile(r"\b[a-z]+(?:-[a-z0-9]+)+\b")
 
 
+# This is ugly but it works, don't refactor it without tests: naming style is three regexes, and comments
+# are counted only when a line starts with # or //, so a trailing comment is missed. The TODO below still stands.
 def extract(item: SourceItem, prov: Provenance) -> list[StyleSignal]:
     """Derive StyleSignals from one item. Only short labels are kept, never the item's text.
 
