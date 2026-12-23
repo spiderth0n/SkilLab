@@ -6,7 +6,7 @@ One project, seven parts. SkilLab turns any skill into something every agent can
 |---|---|---|
 | [SkilLab-hub](https://github.com/spiderth0n/SkilLab-hub) | `hub/` | **Converts.** Stores and lints skills, and converts them out to other agents' formats (Claude, Cursor, Codex, Gemini, MCP and more). |
 | [SkilLab-test](https://github.com/spiderth0n/SkilLab-test) | `test/` | **Validates.** Lints skills and scores them against the golden set before they ship. |
-| [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS) | `skills/` | **Supplies and heals.** 1,374 skills in four tiers (handy, coding, architecture, sentinel), and the sentinel healers repair broken output. |
+| [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS) | `skills/` | **Supplies and heals.** 1,375 skills in four tiers (handy, coding, architecture, sentinel), and the sentinel healers repair broken output. |
 | [SkilLab-Router](https://github.com/spiderth0n/SkilLab-Router) | `router/` | **Orchestrates.** Picks the right skill for each request and runs it on the model you choose, with 9 providers and keys kept on your machine. |
 | [SkilLab-Firebox](https://github.com/spiderth0n/SkilLab-Firebox) | `firebox/` | **Sandboxes.** Optional `runtime: firebox` for the router: one Firecracker microVM per skill run (adapted from MIT-licensed pyro), MalSkill scan inside the VM, keys kept on the host. |
 | [SkilLab-MalSkill](https://github.com/spiderth0n/SkilLab-MalSkill) | `malskill/` | **Screens.** Static gate that scans a skill's prompt, code, tool calls and MCP configs for malicious intent before import or execution; the library operator's **Fix it** keeps a clean replacement and quarantines the original. |
@@ -50,6 +50,8 @@ Two independent skills in the V1 library, wired into SkilLab-Router on `SkilLab-
 - **Skimmer**, `skimmer`, Sentinel tier: skims a prompt down to the user's own keywords, keeping their order and wording, adding nothing; it can use personal keyword patterns from a style-twin profile.
 
 Both are opt-in and can be chained (Skimmer then P-Delay) with `SKILLAB_CHAIN_SKIMMER_PDELAY=1`. Details: SkilLab-Router README, sections "P-Delay (Professional Delay)", "Skimmer" and "Combining Skimmer and P-Delay".
+
+**Polyglot** (`polyglot`, Handy tier) lets you write in your own language: it detects the language, works on a standardized English prompt, shows that prompt in a confirmation line in your language and translates the reply back. Off by default: `SKILLAB_POLYGLOT=on`, or `route --polyglot`. The chain Polyglot, then Skimmer, then P-Delay: `SKILLAB_CHAIN_POLYGLOT_SKIMMER_PDELAY=1`. Details: SkilLab-Router README, section "Polyglot".
 
 ## Quality gates
 
