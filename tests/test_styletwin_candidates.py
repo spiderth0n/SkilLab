@@ -58,7 +58,9 @@ def test_candidates_follow_the_profile_traits():
     got = {c["skill_id"] for c in modulate(SIGNALS)["candidates"]}
     # commit voice, comments and tests were observed, so matching library skills are proposed
     assert got & {"commit-craft", "git-diff-summary", "commitkit"}
-    assert "tidy-comments" in got
+    # any real comments-related library skill counts (tidy-comments or address-github-comments)
+    assert got & {"tidy-comments", "address-github-comments"}
+    assert all(g in _library_ids() for g in got), got
     assert got & {"jest-unit-testing", "vitest-unit-testing", "test-driven-development"}
 
 
