@@ -19,3 +19,7 @@
 [submodule "malskill"]
 	path = malskill
 	url = https://github.com/spiderth0n/SkilLab-MalSkill.git
+
+[submodule "lingo"]
+	path = lingo
+	url = https://github.com/spiderth0n/SkilLab-Lingo.git
