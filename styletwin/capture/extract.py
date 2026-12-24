@@ -12,6 +12,15 @@ _CAMEL = re.compile(r"\b[a-z]+(?:[A-Z][a-z0-9]+)+\b")
 _KEBAB = re.compile(r"\b[a-z]+(?:-[a-z0-9]+)+\b")
 
 
+def _native_structure(text: str) -> bool | None:
+    """The Language Engine (SkilLab-Lingo) on a conversation that is not in English; None when it is off, absent or not needed."""
+    try:
+        from skillab_lingo import interview, load_config
+    except ImportError:
+        return None
+    return interview.structured(text) if load_config()["enabled"] else None
+
+
 # This is ugly but it works, don't refactor it without tests: naming style is three regexes, and comments
 # are counted only when a line starts with # or //, so a trailing comment is missed. The TODO below still stands.
 def extract(item: SourceItem, prov: Provenance) -> list[StyleSignal]:
@@ -57,7 +66,7 @@ def extract(item: SourceItem, prov: Provenance) -> list[StyleSignal]:
             add("commit_voice", "past-tense", 0.8)
 
     if item.kind == "conversation":
-        structured = any(w in t.lower() for w in ("context:", "constraints:", "type hints", "checklist"))
+        structured = any(w in t.lower() for w in ("context:", "constraints:", "type hints", "checklist")) or bool(_native_structure(t))
         add("prompting", "structured-with-constraints" if structured else "short-plain", 0.8)
         if "raise" in t.lower() or "valueerror" in t.lower():
             add("error_handling", "exceptions-fail-fast", 0.6)

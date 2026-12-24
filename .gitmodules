@@ -30,3 +30,7 @@
 	path = raid
 	url = https://github.com/spiderth0n/SkilLab-RAID.git
 	branch = SkilLab-RAID-V1
+[submodule "lingo"]
+	path = lingo
+	url = https://github.com/spiderth0n/SkilLab-Lingo.git
+	branch = SkilLab-Lingo-V1
