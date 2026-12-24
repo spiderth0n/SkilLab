@@ -1,0 +1,147 @@
+# SkilLab on a small VPS (2 cores, 4 GB RAM). Draft: checked by parsing the YAML only, never started (no Docker on my box).
+#
+#   cp .env.example .env        # fill in SKILLAB_ROUTER_KEY and VED_API_KEY yourself; never commit .env
+#   docker compose up -d --build                      router, hub, ved
+#   docker compose --profile firebox up -d --build    also Firebox (needs /dev/kvm, see README.md)
+#   docker compose --profile discovery up -d --build  also the nightly read-only discovery cron
+#
+# Build contexts point at the root checkout two levels up (router/, hub/, firebox/ are submodules on their V1
+# branches). Ved is not a submodule, so clone it next to the root: ../../../SkilLab-Ved on its V1 branch.
+name: skillab
+
+services:
+  router:
+    build:
+      context: ../../router
+    image: skillab-router:v1
+    ports:
+      - "127.0.0.1:${SKILLAB_ROUTER_PORT:-8788}:8788"
+    environment:
+      SKILLAB_ROUTER_KEY: ${SKILLAB_ROUTER_KEY:-}
+      SKILLAB_ROUTER_HOME: /data/router
+      SKILLAB_AUDIT_LOG_DIR: /data/audit
+      SKILLAB_STYLETWIN_HOME: /data/styletwin
+      SKILLAB_ROUTER_CATALOG: ${SKILLAB_ROUTER_CATALOG:-bundled}
+    volumes:
+      - router-data:/data
+      - catalog:/catalog
+    mem_limit: 768m
+    restart: unless-stopped
+
+  hub:
+    build:
+      context: ../../hub
+      dockerfile_inline: |
+        FROM python:3.12-slim
+        ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+        WORKDIR /app
+        COPY pyproject.toml README.md ./
+        COPY src ./src
+        RUN pip install . && useradd --create-home --uid 10002 hub && mkdir -p /catalog && chown hub /catalog
+        USER hub
+        EXPOSE 8765
+    image: skillab-hub:v1
+    command: ["skillab-hub", "serve", "--host", "0.0.0.0", "--port", "8765"]
+    ports:
+      - "127.0.0.1:${SKILLAB_HUB_PORT:-8765}:8765"
+    environment:
+      SKILLAB_HUB_HOME: /catalog/hub
+    volumes:
+      - catalog:/catalog
+    mem_limit: 512m
+    restart: unless-stopped
+
+  ved:
+    build:
+      context: ../../../SkilLab-Ved
+      dockerfile: deploy/docker/Dockerfile
+    image: ved:v1
+    command: ["serve", "--host", "0.0.0.0", "--port", "8000", "--engine", "ollama", "--model", "${VED_MODEL:-qwen3.5:2b}"]
+    ports:
+      - "127.0.0.1:${VED_PORT:-8000}:8000"
+    environment:
+      # Ved refuses to listen on 0.0.0.0 without a key.
+      OPENJARVIS_API_KEY: ${VED_API_KEY:?set VED_API_KEY in .env}
+      OLLAMA_HOST: http://ollama:11434
+    depends_on:
+      - ollama
+    mem_limit: 768m
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-models:/root/.ollama
+    mem_limit: 1536m
+    restart: unless-stopped
+
+  # Firebox runs its Firecracker microVMs inside this container, so the container needs /dev/kvm and the
+  # network rights to build the fcbr0 bridge and apply the egress lockdown. privileged gives both; it is the
+  # price of nesting VMs in a container. The Firebox lockdown defaults (FIREBOX_LOCKDOWN=on) are baked in.
+  firebox:
+    profiles: ["firebox"]
+    build:
+      context: ../../firebox
+      additional_contexts:
+        vps: .
+      dockerfile_inline: |
+        # Firebox (pyro) plus the tools its bridge and egress lockdown need. Runs as root because it creates
+        # the fcbr0 bridge, tap devices and iptables rules inside the container.
+        FROM golang:1.25-bookworm AS build
+        WORKDIR /src
+        COPY . ./
+        RUN mkdir -p ui/build && echo '<!doctype html><title>pyro</title>' > ui/build/index.html \
+            && CGO_ENABLED=0 go build -o /out/pyro-server ./cmd/server \
+            && CGO_ENABLED=0 go build -o /out/pyro-agent ./cmd/agent \
+            && go build -o /out/pyro ./cmd/pyro
+        FROM debian:bookworm-slim
+        RUN apt-get update && apt-get install -y --no-install-recommends iptables iproute2 bridge-utils sudo curl skopeo umoci busybox-static e2fsprogs ca-certificates python3 \
+            && rm -rf /var/lib/apt/lists/*
+        COPY --from=build /out/ /usr/local/bin/
+        ARG FC_VERSION=v1.15.0
+        RUN curl -fsSL -o /tmp/fc.tgz "https://github.com/firecracker-microvm/firecracker/releases/download/${FC_VERSION}/firecracker-${FC_VERSION}-x86_64.tgz"             && tar -xzf /tmp/fc.tgz -C /tmp && install -m 0755 "/tmp/release-${FC_VERSION}-x86_64/firecracker-${FC_VERSION}-x86_64" /usr/bin/firecracker             && rm -rf /tmp/fc.tgz /tmp/release-*
+        COPY deploy/setup-bridge.sh scripts/firebox-egress.sh /opt/firebox/
+        COPY skillab /opt/firebox/skillab
+        # Lockdown defaults baked in: a VM boots only if guest egress is denied.
+        ENV FIREBOX_LOCKDOWN=on FIREBOX_BRIDGE=fcbr0 FIREBOX_LOCKDOWN_PORT=8787 PYRO_IMAGES=/opt/pyro/images
+        EXPOSE 7070
+        COPY --from=vps entrypoint.sh /opt/firebox/entrypoint.sh
+        CMD ["/bin/sh", "/opt/firebox/entrypoint.sh"]
+    image: skillab-firebox:v1
+    privileged: true
+    devices:
+      - /dev/kvm:/dev/kvm
+    environment:
+      FIREBOX_LOCKDOWN: "on"
+      FIREBOX_BRIDGE: fcbr0
+      FIREBOX_LOCKDOWN_PORT: "8787"
+    volumes:
+      - firebox-data:/opt/pyro
+    mem_limit: 1024m
+    restart: unless-stopped
+
+  # Nightly discovery, read-only: candidate list and full-library sweep, reports written to a volume.
+  # It gets no GitHub token and never pushes, opens pull requests or imports. Those stay in GitHub Actions.
+  discovery:
+    profiles: ["discovery"]
+    image: python:3.12-slim
+    working_dir: /skills
+    environment:
+      DISCOVERY_HOUR_UTC: ${DISCOVERY_HOUR_UTC:-20}   # 20:30 UTC = 02:00 IST
+      DISCOVERY_MINUTE: ${DISCOVERY_MINUTE:-30}
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ../../skills:/skills-src:ro
+      - ./nightly-discovery.sh:/usr/local/bin/nightly-discovery.sh:ro
+      - catalog:/catalog
+      - discovery-reports:/reports
+    command: ["/bin/sh", "/usr/local/bin/nightly-discovery.sh"]
+    mem_limit: 512m
+    restart: unless-stopped
+
+volumes:
+  router-data:
+  catalog:
+  ollama-models:
+  firebox-data:
+  discovery-reports:
