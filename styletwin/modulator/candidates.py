@@ -1,7 +1,7 @@
 """Candidate skills proposed from the profile: real SkilLab-SKILLS library skills.
 
 The profile's style traits are turned into short search phrases, and those phrases are matched (BM25-style,
-standard library only, offline) against the 1,377-skill library: the SkilLab-SKILLS checkout
+standard library only, offline) against the 1,381-skill library: the SkilLab-SKILLS checkout
 ($SKILLAB_SKILLS_PATH, the root submodule, or a sibling checkout) or, failing that, the Router's bundled
 skill index. Every candidate is a real library id. When no library can be read, or no library skill matches
 the profile, the list is empty and the modulator output carries a short ``candidates_note`` saying why.

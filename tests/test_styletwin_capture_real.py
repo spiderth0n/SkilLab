@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from styletwin.capture import ConsentStore, capture
-from styletwin.capture.boundary import is_secret_path, redact_text
+from styletwin.capture.boundary import is_secret_path, redact_personal, redact_text
 
 FAKE_GH = "ghp_" + "A1b2C3d4E5f6G7h8I9j0K1"
 
@@ -144,6 +144,23 @@ def test_sample_data_only_when_asked(tmp_path):
 
 
 # ------------------------------------------------------------------ redaction and secrets
+
+
+def test_personal_data_needs_pii_scrubber(monkeypatch):
+    from styletwin.capture import boundary
+
+    class Scrubber:
+        def __init__(self, secrets=True):
+            assert secrets is False         # redact_text already did those
+
+        def text(self, text):
+            return text.replace("ana@example.com", "[EMAIL_1]")
+
+    said = f"ana@example.com token={FAKE_GH}"
+    monkeypatch.setattr(boundary, "_pii_scrubber", lambda: Scrubber)
+    assert redact_personal(said) == ("[EMAIL_1] token=[REDACTED]", True)
+    monkeypatch.setattr(boundary, "_pii_scrubber", lambda: None)
+    assert redact_personal(said) == ("ana@example.com token=[REDACTED]", False)
 
 
 def test_redacts_like_audit_log(tmp_path, stub_router):

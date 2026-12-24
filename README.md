@@ -8,7 +8,7 @@ The table lists what each part does:
 |---|---|---|
 | [SkilLab-hub](https://github.com/spiderth0n/SkilLab-hub) | `hub/` | Stores and lints skills, and converts them out to other agents' formats (Claude, Cursor, Codex, Gemini, MCP and more). |
 | [SkilLab-test](https://github.com/spiderth0n/SkilLab-test) | `test/` | Lints skills and scores them against the golden set before they ship. |
-| [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS) | `skills/` | 1,377 skills in four tiers (handy, coding, architecture, sentinel), and the sentinel healers repair broken output. |
+| [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS) | `skills/` | 1,381 skills in four tiers (handy, coding, architecture, sentinel), and the sentinel healers repair broken output. |
 | [SkilLab-Router](https://github.com/spiderth0n/SkilLab-Router) | `router/` | Picks the right skill for each request and runs it on the model you choose, with 9 providers and keys kept on your machine. |
 | [SkilLab-Firebox](https://github.com/spiderth0n/SkilLab-Firebox) | `firebox/` | Optional `runtime: firebox` for the router: one Firecracker microVM per skill run (adapted from MIT-licensed pyro), MalSkill scan inside the VM, keys kept on the host. |
 | [SkilLab-MalSkill](https://github.com/spiderth0n/SkilLab-MalSkill) | `malskill/` | Static gate that scans a skill's prompt, code, tool calls and MCP configs for malicious intent before import or execution; the library operator's **Fix it** keeps a clean replacement and quarantines the original. |

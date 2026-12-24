@@ -58,6 +58,36 @@ def redact_text(text: str) -> str:
     return fn(text) if fn else _local_redact_text(text)
 
 
+def _pii_scrubber() -> Any | None:
+    """PII Scrubber's class: from the Router, else from the skill script in skills/. There is no copy of its rules here."""
+    import importlib
+    import importlib.util
+
+    _audit_redact_text()        # puts router/src on the path when it is checked out
+    try:
+        return importlib.import_module("skillab_router.pii_scrubber").Scrubber
+    except ImportError:
+        pass
+    script = Path(__file__).resolve().parents[2] / "skills/skills/sentinel/security/pii-scrubber/scripts/pii_scrubber.py"
+    if not script.is_file():
+        return None
+    name = "skillab_pii_scrubber_script"
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, script)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        sys.modules[name] = mod
+    return sys.modules[name].Scrubber
+
+
+def redact_personal(text: str) -> tuple[str, bool]:
+    """Secrets out, and personal data (emails, phone numbers, cards) replaced with placeholders. False: PII Scrubber was not
+    found, so only secrets were handled."""
+    text = redact_text(text)
+    scrubber = _pii_scrubber()
+    return (scrubber(secrets=False).text(text), True) if scrubber else (text, False)
+
+
 def is_secret_path(path: Path) -> bool:
     """True for .env files, credential/secret files and key material, which capture never reads."""
     return bool(_SECRET_NAMES.match(path.name)) or any(part == ".env" for part in path.parts)
