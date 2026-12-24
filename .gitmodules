@@ -19,3 +19,7 @@
 [submodule "malskill"]
 	path = malskill
 	url = https://github.com/spiderth0n/SkilLab-MalSkill.git
+
+[submodule "raid"]
+	path = raid
+	url = https://github.com/spiderth0n/SkilLab-RAID.git
