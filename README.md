@@ -1,6 +1,6 @@
 # SkilLab
 
-I started SkilLab as four repos: hub, test, SKILLS and the Router, each a submodule here. Later I added Firebox, MalSkill and Firecracker the same way, so this one clone still gets every part. Together they turn a skill into something every agent can use, check that it works, keep it healthy, and send each request to the right skill and model.
+I started SkilLab as four repos: hub, test, SKILLS and the Router, and I added each one here as a submodule. Later I added Firebox, MalSkill and Firecracker the same way, so this one clone still gets every part. I set them up so that together they turn a skill into something every agent can use, check that it works, keep it healthy, and send each request to the right skill and model.
 
 The table lists what each part does:
 
@@ -24,9 +24,9 @@ I would rather curate skills than collect them, and I care more about whether a 
 any skill ──> hub (convert) ──> test (validate) ──> SKILLS (supply + heal) ──> Router (orchestrate) ──> your agent
 ```
 
-**hub** stores a skill and converts it out to whichever agent format you need. **test** passes it only if it beats the golden-set threshold. It then lives in **SKILLS**, where sentinel healers watch for drift. **Router** matches each request to a skill and runs it on OpenAI, Anthropic, xAI/Grok, Gemini, Emergent, Ollama, Cloudflare, Ved or a fake model.
+I had **hub** store a skill and convert it out to whichever agent format you need. I made **test** pass a skill only if it beats the golden-set threshold. The skill then lives in **SKILLS**, where I had the sentinel healers watch for drift. I built **Router** to match each request to a skill and run it on OpenAI, Anthropic, xAI/Grok, Gemini, Emergent, Ollama, Cloudflare, Ved or a fake model.
 
-Every part works for any agent on any OS: as a CLI, a Python library, an MCP server or an HTTP API. Each one also suggests what you can do next.
+I made every part work for any agent on any OS: as a CLI, a Python library, an MCP server or an HTTP API. I also made each one suggest what you can do next.
 
 ## Quickstart
 
@@ -38,7 +38,7 @@ cd SkilLab
 skillab-router route "Write a cold email to a new sales lead"
 ```
 
-I made install.sh install the skills dependencies rather than the skills package, because installing the package left skills/*.egg-info behind in the checkout. That runs on the built-in fake model, so you don't need any API keys. The router finds `skills/` on its own. Set `SKILLAB_SKILLS_PATH` only to use a skills checkout somewhere else. On Windows, run the same `pip install -e router -e hub -e test` steps inside a venv.
+I made install.sh install the skills dependencies rather than the skills package, because installing the package left skills/*.egg-info behind in the checkout. I made that first route run on the built-in fake model, so you don't need any API keys. I also made the router find `skills/` on its own, so you only set `SKILLAB_SKILLS_PATH` to use a skills checkout somewhere else. On Windows, run the same `pip install -e router -e hub -e test` steps inside a venv.
 
 To use a real model, set the provider first, for example `export SKILLAB_ROUTER_PROVIDER=ollama:qwen2.5:1.5b`.
 
@@ -46,23 +46,23 @@ To use a real model, set the provider first, for example `export SKILLAB_ROUTER_
 
 ## Style-twin pipeline (skeleton, on SkilLabV1)
 
-I kept the style-twin pipeline as a skeleton. It learns your working style from conversations and past work you explicitly opt in, shows it to you for review, and turns what you confirm into a local draft custom skill. Capture and modulator live in [`styletwin/`](styletwin/); see [docs/style-twin/README.md](docs/style-twin/README.md) and the [guardrails](docs/style-twin/guardrails.md). The V1 branch of every repo is listed in [docs/V1-BRANCHES.md](docs/V1-BRANCHES.md).
+I kept the style-twin pipeline as a skeleton. I designed it to learn your working style from conversations and past work you explicitly opt in, show it to you for review, and turn what you confirm into a local draft custom skill. Capture and modulator live in [`styletwin/`](styletwin/); see [docs/style-twin/README.md](docs/style-twin/README.md) and the [guardrails](docs/style-twin/guardrails.md). The V1 branch of every repo is listed in [docs/V1-BRANCHES.md](docs/V1-BRANCHES.md).
 
 ## P-Delay and Skimmer (on SkilLabV1)
 
 I added these as two independent skills in the V1 library and wired them into SkilLab-Router on `SkilLab-Router-V1`:
 
-- **P-Delay (Professional Delay)**, `p-delay`, handy tier: a configurable pause before a skill runs. Benefits: a considered response reads as more deliberate; pacing makes gaps read as natural when the system is busy; the pause is a throttle and backpressure window that spreads out bursts and helps avoid quota or rate-limit exhaustion (it does not restore tokens). Defaults: handy 400 ms, coding 800 ms, architecture 1500 ms, sentinel 1500 ms; overrides per skill, per request and from the style-twin delay preference; `SKILLAB_PDELAY=off` turns it off. A style-twin package must have its own delay value, and packaging stops without one.
-- **Skimmer**, `skimmer`, Sentinel tier: skims a prompt down to the user's own keywords, keeping their order and wording, adding nothing; it can use personal keyword patterns from a style-twin profile.
+- **P-Delay (Professional Delay)**, `p-delay`, handy tier: I made it a configurable pause before a skill runs. Benefits: a considered response reads as more deliberate; pacing makes gaps read as natural when the system is busy; the pause is a throttle and backpressure window that spreads out bursts and helps avoid quota or rate-limit exhaustion (it does not restore tokens). Defaults: handy 400 ms, coding 800 ms, architecture 1500 ms, sentinel 1500 ms; overrides per skill, per request and from the style-twin delay preference; `SKILLAB_PDELAY=off` turns it off. A style-twin package must have its own delay value, and packaging stops without one.
+- **Skimmer**, `skimmer`, Sentinel tier: I made it skim a prompt down to the user's own keywords, keeping their order and wording and adding nothing; it can use personal keyword patterns from a style-twin profile.
 
-Both are opt-in and can be chained (Skimmer then P-Delay) with `SKILLAB_CHAIN_SKIMMER_PDELAY=1`. Details: SkilLab-Router README, sections "P-Delay (Professional Delay)", "Skimmer" and "Combining Skimmer and P-Delay".
+I kept both opt-in, and I made them chainable (Skimmer then P-Delay) with `SKILLAB_CHAIN_SKIMMER_PDELAY=1`. Details: SkilLab-Router README, sections "P-Delay (Professional Delay)", "Skimmer" and "Combining Skimmer and P-Delay".
 
-**Polyglot** (`polyglot`, Handy tier) lets you write in your own language: it detects the language, works on a standardized English prompt, shows that prompt in a confirmation line in your language and translates the reply back. Off by default: `SKILLAB_POLYGLOT=on`, or `route --polyglot`. The chain Polyglot, then Skimmer, then P-Delay: `SKILLAB_CHAIN_POLYGLOT_SKIMMER_PDELAY=1`. Details: SkilLab-Router README, section "Polyglot".
+I added **Polyglot** (`polyglot`, Handy tier) so you can write in your own language: it detects the language, works on a standardized English prompt, shows that prompt in a confirmation line in your language and translates the reply back. I left it off by default; turn it on with `SKILLAB_POLYGLOT=on`, or `route --polyglot`. The chain Polyglot, then Skimmer, then P-Delay: `SKILLAB_CHAIN_POLYGLOT_SKIMMER_PDELAY=1`. Details: SkilLab-Router README, section "Polyglot".
 
-**Balance** (`balance`, architecture tier) judges the mix of tiers in a set of skills against your style-twin proficiency vector and suggests a corrective mix when, say, coding crowds out everything else. Before a skill runs it only advises, and it is off by default: `SKILLAB_BALANCE=on`, or `route --balance`. On a style-twin package it always runs, and a mix that leans too far one way is not packaged. The proficiency scores are still placeholders, so the advice is only as good as that vector. Details: SkilLab-Router README, section "Balance".
+I added **Balance** (`balance`, architecture tier) to judge the mix of tiers in a set of skills against your style-twin proficiency vector and suggest a corrective mix when, say, coding crowds out everything else. Before a skill runs I made it only advise, and I left it off by default; turn it on with `SKILLAB_BALANCE=on`, or `route --balance`. On a style-twin package I made it always run, so a mix that leans too far one way is not packaged. The proficiency scores are still placeholders, so the advice is only as good as that vector. Details: SkilLab-Router README, section "Balance".
 
 ## Quality gates
 
-Every part runs CI on every OS. A nightly test runs against a real model, and the golden-set gate holds 20 skills to a 72.0 baseline. The [SkilLab Project board](https://github.com/users/spiderth0n/projects/2) tracks the gate status.
+I set up CI so every part runs it on every OS. I added a nightly test against a real model, and I set the golden-set gate to hold 20 skills to a 72.0 baseline. The [SkilLab Project board](https://github.com/users/spiderth0n/projects/2) tracks the gate status.
 
 Landing page: https://spiderth0n.github.io/SkilLab/
