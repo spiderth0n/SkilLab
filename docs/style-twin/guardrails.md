@@ -47,6 +47,11 @@
 - **No impersonating other people.** The style-twin models only your own style, from sources you chose. It is
   not used to imitate, speak as, or pass as another person.
 
+- **Interview answers.** SkilLab-RAID asks for a yes before its first question and records consent as
+  `raid-interview`. The answers stay in the interview; only labels and the person's own keywords reach the profile.
+- **Into a VM only after review.** The Router puts a profile in a Firebox VM once you have reviewed it, and never
+  with policy `off`.
+
 ## 3. Runtime policy options
 
 Stored on the profile as `runtime_policy`:

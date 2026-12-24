@@ -26,3 +26,7 @@
 	path = malskill
 	url = https://github.com/spiderth0n/SkilLab-MalSkill.git
 	branch = SkilLab-MalSkill-V1
+[submodule "raid"]
+	path = raid
+	url = https://github.com/spiderth0n/SkilLab-RAID.git
+	branch = SkilLab-RAID-V1

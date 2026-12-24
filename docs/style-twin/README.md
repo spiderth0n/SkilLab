@@ -15,6 +15,9 @@ that routes like any other SkilLab skill.
 | 3. Router dashboard step | SkilLab-Router `skillab_router/styletwin.py`, `/v1/style-twin/...`, `skillab-router style-twin`, MCP tools, `/app/style-twin.html` | `SkilLab-Router-V1` | Shows the style summary, the deciphered prompting level and the ranked skills; lets you confirm or edit before packaging. |
 | 4. Custom package flow | SkilLab-hub `skillab_hub/styletwin_package.py` | `SkilLab-hub-V1` | Turns the confirmed skills and profile into a local draft skill (`SKILL.md` + `skill.yaml`) that becomes routable. Local draft only. |
 
+Someone with no AI history has nothing to capture. For them I built [SkilLab-RAID](https://github.com/spiderth0n/SkilLab-RAID/tree/SkilLab-RAID-V1)
+(`raid/`): an interview, spoken by Ved or typed, whose answers become the same StyleSignals and go through the same modulator.
+
 ## Pipeline
 
 ```mermaid

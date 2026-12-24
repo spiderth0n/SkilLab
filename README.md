@@ -1,6 +1,6 @@
 # SkilLab
 
-I started SkilLab as four repos: hub, test, SKILLS and the Router, and I added each one here as a submodule. Later I added Firebox, MalSkill and Firecracker the same way, so this one clone still gets every part. I set them up so that together they turn a skill into something every agent can use, check that it works, keep it healthy, and send each request to the right skill and model.
+I started SkilLab as four repos: hub, test, SKILLS and the Router, and I added each one here as a submodule. Later I added Firebox, MalSkill, Firecracker and RAID the same way, so this one clone still gets every part. I set them up so that together they turn a skill into something every agent can use, check that it works, keep it healthy, and send each request to the right skill and model.
 
 The table lists what each part does:
 
@@ -8,11 +8,12 @@ The table lists what each part does:
 |---|---|---|
 | [SkilLab-hub](https://github.com/spiderth0n/SkilLab-hub) | `hub/` | Stores and lints skills, and converts them out to other agents' formats (Claude, Cursor, Codex, Gemini, MCP and more). |
 | [SkilLab-test](https://github.com/spiderth0n/SkilLab-test) | `test/` | Lints skills and scores them against the golden set before they ship. |
-| [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS) | `skills/` | 1,376 skills in four tiers (handy, coding, architecture, sentinel), and the sentinel healers repair broken output. |
+| [SkilLab-SKILLS](https://github.com/spiderth0n/SkilLab-SKILLS) | `skills/` | 1,377 skills in four tiers (handy, coding, architecture, sentinel), and the sentinel healers repair broken output. |
 | [SkilLab-Router](https://github.com/spiderth0n/SkilLab-Router) | `router/` | Picks the right skill for each request and runs it on the model you choose, with 9 providers and keys kept on your machine. |
 | [SkilLab-Firebox](https://github.com/spiderth0n/SkilLab-Firebox) | `firebox/` | Optional `runtime: firebox` for the router: one Firecracker microVM per skill run (adapted from MIT-licensed pyro), MalSkill scan inside the VM, keys kept on the host. |
 | [SkilLab-MalSkill](https://github.com/spiderth0n/SkilLab-MalSkill) | `malskill/` | Static gate that scans a skill's prompt, code, tool calls and MCP configs for malicious intent before import or execution; the library operator's **Fix it** keeps a clean replacement and quarantines the original. |
 | [SkilLab-Firecracker](https://github.com/spiderth0n/SkilLab-Firecracker) | `firecracker/` | Optional `runtime: firecracker` for the router: one throwaway Firecracker microVM per skill run, with its own kernel, deny-by-default egress and keys kept on the host (Linux + KVM). |
+| [SkilLab-RAID](https://github.com/spiderth0n/SkilLab-RAID/tree/SkilLab-RAID-V1) | `raid/` | A short interview for people who have never used an AI. It learns how they work and hands a starting profile to the style-twin modulator, the Router and the Firebox VM. |
 
 ## Why I built it this way
 
