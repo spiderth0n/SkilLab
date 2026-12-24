@@ -61,6 +61,14 @@ I added **Polyglot** (`polyglot`, Handy tier) so you can write in your own langu
 
 I added **Balance** (`balance`, architecture tier) to judge the mix of tiers in a set of skills against your style-twin proficiency vector and suggest a corrective mix when, say, coding crowds out everything else. Before a skill runs I made it only advise, and I left it off by default; turn it on with `SKILLAB_BALANCE=on`, or `route --balance`. On a style-twin package I made it always run, so a mix that leans too far one way is not packaged. The proficiency scores are still placeholders, so the advice is only as good as that vector. Details: SkilLab-Router README, section "Balance".
 
+## VPS deploy (draft, on SkilLabV1)
+
+I added [`deploy/vps/`](deploy/vps/README.md) to run the Router, the hub and Ved with docker compose on a 2-core, 4 GB
+VPS, with the catalog on a volume. Firebox runs there as microVMs nested in a container, with its lockdown defaults
+baked in, but only if the VPS exposes `/dev/kvm`; many cheap plans don't, and the fallback is to leave Firebox off.
+A nightly discovery job on the VPS only writes reports; pull requests and imports stay in GitHub Actions. I haven't run
+the compose file, because Docker isn't installed on my machine.
+
 ## Quality gates
 
 I set up CI so every part runs it on every OS. I added a nightly test against a real model, and I set the golden-set gate to hold 20 skills to a 72.0 baseline. The [SkilLab Project board](https://github.com/users/spiderth0n/projects/2) tracks the gate status.
