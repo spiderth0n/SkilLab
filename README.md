@@ -14,7 +14,7 @@ The table lists what each part does:
 | [SkilLab-MalSkill](https://github.com/spiderth0n/SkilLab-MalSkill) | `malskill/` | Static gate that scans a skill's prompt, code, tool calls and MCP configs for malicious intent before import or execution; the library operator's **Fix it** keeps a clean replacement and quarantines the original. |
 | [SkilLab-Firecracker](https://github.com/spiderth0n/SkilLab-Firecracker) | `firecracker/` | Optional `runtime: firecracker` for the router: one throwaway Firecracker microVM per skill run, with its own kernel, deny-by-default egress and keys kept on the host (Linux + KVM). |
 | [SkilLab-RAID](https://github.com/spiderth0n/SkilLab-RAID/tree/SkilLab-RAID-V1) | `raid/` | A short interview for people who have never used an AI. It learns how they work and hands a starting profile to the style-twin modulator, the Router and the Firebox VM. |
-| [SkilLab-Lingo](https://github.com/spiderth0n/SkilLab-Lingo/tree/SkilLab-Lingo-V1) | `lingo/` | The Language Engine. It understands and trims a request in the person's own language (Hindi, Hinglish, Spanish, Tamil, Bengali, Arabic), without turning it into English first. Off by default; Polyglot covers the other languages. |
+| [SkilLab-Lingo](https://github.com/spiderth0n/SkilLab-Lingo/tree/SkilLab-Lingo-V1) | `lingo/` | The Language Engine. It understands and trims a request in the person's own language (Hindi, Spanish, Tamil, Arabic), without turning it into English first. Bengali and Hinglish are recognized but not supported yet, so Polyglot handles them, with a note. Off by default; Polyglot also covers Chinese and the other languages. Ved uses it for interviews and voice or text input when it is installed and SKILLAB_LANGUAGE_ENGINE=on. |
 
 ## Why I built it this way
 
