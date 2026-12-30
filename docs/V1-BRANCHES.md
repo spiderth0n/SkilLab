@@ -18,7 +18,7 @@ kept as they were. Nothing is merged to main.
 | [SkilLab-Firebox](https://github.com/spiderth0n/SkilLab-Firebox/tree/SkilLab-Firebox-V1) | `SkilLab-Firebox-V1` | 3584006 | 8d4966f |
 | [SkilLab-Firecracker](https://github.com/spiderth0n/SkilLab-Firecracker/tree/SkilLab-Firecracker-V1) | `SkilLab-Firecracker-V1` | e659dd8 | 0bdb4d8 |
 | [SkilLab-RAID](https://github.com/spiderth0n/SkilLab-RAID/tree/SkilLab-RAID-V1) | `SkilLab-RAID-V1` | de77b45 (stub) | b9a3966 |
-| [SkilLab-Lingo](https://github.com/spiderth0n/SkilLab-Lingo/tree/SkilLab-Lingo-V1) | `SkilLab-Lingo-V1` | 7b41bfc (stub) | 69eba62 |
+| [SkilLab-Lingo](https://github.com/spiderth0n/SkilLab-Lingo/tree/SkilLab-Lingo-V1) | `SkilLab-Lingo-V1` | 7b41bfc (stub) | 8c0e1b0 |
 
 Style-twin work: capture and modulator in root on `SkilLabV1`, the dashboard step on `SkilLab-Router-V1`, the
 custom package flow on `SkilLab-hub-V1`, the interview for people new to AI on `SkilLab-RAID-V1`,
