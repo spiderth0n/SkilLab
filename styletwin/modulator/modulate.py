@@ -55,8 +55,20 @@ def modulate(signals: list[dict[str, Any]]) -> dict[str, Any]:
     from .. import next_options
 
     consent_ids = sorted({(s.get("provenance") or {}).get("consent_id") for s in signals} - {None, ""})
+    fingerprint = _linguistic_fingerprint(profile.to_dict())
     return {"status": "skeleton", "style_profile": profile.to_dict(), "consent_ids": consent_ids, "proficiency_vector": prof.to_dict(),
             "style_summary": profile.summary(), "prompting_level": prof.prompting_level,
             "candidates": [c.to_dict() for c in cands],
             **({"candidates_note": note} if note else {}),
-            "next_options": next_options("modulate")}
+            "next_options": next_options("modulate"),
+            **({"linguistic_fingerprint": fingerprint} if fingerprint else {})}
+
+
+def _linguistic_fingerprint(profile: dict[str, Any]) -> dict[str, Any] | None:
+    """Hand the captured style to SkilLab-Lingo, which turns it into a linguistic fingerprint. None when Lingo is absent or off."""
+    try:
+        from skillab_lingo import load_config
+        from skillab_lingo.language_engine import fingerprint
+    except ImportError:
+        return None
+    return fingerprint(profile) if load_config()["enabled"] else None
