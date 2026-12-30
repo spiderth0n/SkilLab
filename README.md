@@ -16,6 +16,8 @@ The table lists what each part does:
 | [SkilLab-RAID](https://github.com/spiderth0n/SkilLab-RAID/tree/SkilLab-RAID-V1) | `raid/` | A short interview for people who have never used an AI. It learns how they work and hands a starting profile to the style-twin modulator, the Router and the Firebox VM. |
 | [SkilLab-Lingo](https://github.com/spiderth0n/SkilLab-Lingo/tree/SkilLab-Lingo-V1) | `lingo/` | The Language Engine. It understands and trims a request in the person's own language (Hindi, Spanish, Tamil, Arabic), without turning it into English first. Bengali and Hinglish are recognized but not supported yet, so Polyglot handles them, with a note. Off by default; Polyglot also covers Chinese and the other languages. Ved uses it for interviews and voice or text input when it is installed and SKILLAB_LANGUAGE_ENGINE=on. |
 
+[SkilLab-Ved](https://github.com/spiderth0n/SkilLab-Ved/tree/SkilLab-Ved-V1), the self-hosted voice assistant, and [SkilLab-SupTools](https://github.com/spiderth0n/SkilLab-SupTools/tree/SkilLab-SupTools-V1), the supporting tools, are separate repos rather than submodules of this one. Ved calls RAID, Lingo and the Router.
+
 ## Why I built it this way
 
 I would rather curate skills than collect them, and I care more about whether a set is balanced than about how big it is. I also build in a delay on purpose, because the delay is what turns software from something you install into something you work with. The AI Twin comes from the same idea: it should read how a person needs an intelligent response, not just what is required.
