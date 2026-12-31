@@ -25,8 +25,8 @@ model is the heaviest part; pick a small `VED_MODEL`.
 ## Start
 
 ```bash
-git clone -b SkilLabV1 --recurse-submodules https://github.com/spiderth0n/SkilLab.git
-cd SkilLab && git submodule foreach 'git checkout $(git config -f $toplevel/.gitmodules submodule.$name.branch)'
+git clone --recurse-submodules https://github.com/spiderth0n/SkilLabV1.git
+cd SkilLabV1 && git submodule foreach 'git checkout $(git config -f $toplevel/.gitmodules submodule.$name.branch)'
 git clone -b SkilLab-Ved-V1 https://github.com/spiderth0n/SkilLab-Ved.git ../SkilLab-Ved
 cd deploy/vps
 cp .env.example .env      # then fill in the keys yourself

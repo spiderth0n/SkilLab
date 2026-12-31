@@ -1,4 +1,6 @@
-# SkilLab
+# SkilLabV1
+
+SkilLabV1 is the standalone V1 project. Its `main` branch started from the `SkilLabV1` branch of [SkilLab](https://github.com/spiderth0n/SkilLab), and every submodule tracks its repo's V1 branch ([docs/V1-BRANCHES.md](docs/V1-BRANCHES.md)). [SkilLab](https://github.com/spiderth0n/SkilLab) remains the stable project.
 
 I started SkilLab as four repos: hub, test, SKILLS and the Router, and I added each one here as a submodule. Later I added Firebox, MalSkill, Firecracker, RAID and Lingo the same way, so this one clone still gets every part. I set them up so that together they turn a skill into something every agent can use, check that it works, keep it healthy, and send each request to the right skill and model.
 
@@ -35,8 +37,8 @@ I made every part work for any agent on any OS: as a CLI, a Python library, an M
 ## Quickstart
 
 ```bash
-git clone -b SkilLabV1 --recurse-submodules https://github.com/spiderth0n/SkilLab.git
-cd SkilLab
+git clone --recurse-submodules https://github.com/spiderth0n/SkilLabV1.git
+cd SkilLabV1
 ./install.sh                     # creates .venv, installs router, hub, test and lingo, plus the skills dependencies
 . .venv/bin/activate
 skillab-router route "Write a cold email to a new sales lead"
@@ -77,4 +79,4 @@ the compose file, because Docker isn't installed on my machine.
 
 I set up CI so every part runs it on every OS. I added a nightly test against a real model, and I set the golden-set gate to hold 20 skills to a 72.0 baseline. The [SkilLab Project board](https://github.com/users/spiderth0n/projects/2) tracks the gate status.
 
-Landing page: https://spiderth0n.github.io/SkilLab/
+Stable SkilLab landing page: https://spiderth0n.github.io/SkilLab/

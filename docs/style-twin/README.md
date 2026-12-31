@@ -2,7 +2,7 @@
 
 **Status: on SkilLabV1.** Capture now reads real sources (Router, hub, SkilLab-test, local git, SupTools outputs)
 through their existing HTTP/CLI surfaces; sample data is kept only behind `--sample` and in tests.
-Nothing here is merged to main, published or packaged.
+Nothing here is merged to the stable SkilLab repo, published or packaged.
 
 The style-twin pipeline learns *how you work* (your style, not your content) from conversations and past work
 that you explicitly share, shows you what it found, and turns the parts you confirm into a custom skill draft
@@ -10,8 +10,8 @@ that routes like any other SkilLab skill.
 
 | Step | Where it lives | Branch | What it does |
 |---|---|---|---|
-| 1. SkilLab-capture | root `styletwin/capture/` | `SkilLabV1` | Reads only sources and items you opted in and listed, through real adapters for the existing HTTP/CLI doors (Router, hub, test, supporting tools), and extracts typed style signals with provenance. |
-| 2. SkilLab-modulator | root `styletwin/modulator/` | `SkilLabV1` | Builds a Style Profile (traits with confidence) and a Proficiency Vector, lists style conflicts, and proposes ranked candidate skills. |
+| 1. SkilLab-capture | root `styletwin/capture/` | `SkilLabV1` repo, `main` | Reads only sources and items you opted in and listed, through real adapters for the existing HTTP/CLI doors (Router, hub, test, supporting tools), and extracts typed style signals with provenance. |
+| 2. SkilLab-modulator | root `styletwin/modulator/` | `SkilLabV1` repo, `main` | Builds a Style Profile (traits with confidence) and a Proficiency Vector, lists style conflicts, and proposes ranked candidate skills. |
 | 3. Router dashboard step | SkilLab-Router `skillab_router/styletwin.py`, `/v1/style-twin/...`, `skillab-router style-twin`, MCP tools, `/app/style-twin.html` | `SkilLab-Router-V1` | Shows the style summary, the deciphered prompting level and the ranked skills; lets you confirm or edit before packaging. |
 | 4. Custom package flow | SkilLab-hub `skillab_hub/styletwin_package.py` | `SkilLab-hub-V1` | Turns the confirmed skills and profile into a local draft skill (`SKILL.md` + `skill.yaml`) that becomes routable. Local draft only. |
 
