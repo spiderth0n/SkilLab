@@ -8,9 +8,9 @@ checked `docker-compose.yml` by parsing it as YAML. Expect to fix small things o
 
 | Service | Port (bound to 127.0.0.1) | Notes |
 |---|---|---|
-| `router` | 8788 | HTTP API, `/mcp`, PWA. Built from `router/` (SkilLab-Router-V1). |
-| `hub` | 8765 | `skillab-hub serve`. Built from `hub/` (SkilLab-hub-V1). |
-| `ved` | 8000 | Ved server. Built from a `SkilLab-Ved` clone next to the root (Ved is not a submodule), on SkilLab-Ved-V1. |
+| `router` | 8788 | HTTP API, `/mcp`, PWA. Built from `router/` (SkilLab-Router-V2). |
+| `hub` | 8765 | `skillab-hub serve`. Built from `hub/` (SkilLab-hub-V2). |
+| `ved` | 8000 | Ved server. Built from a `SkilLab-Ved` clone next to the root (Ved is not a submodule), on SkilLab-Ved-V2. |
 | `ollama` | none | Local model for Ved. |
 | `firebox` (profile `firebox`) | 8080 inside the container | Firecracker microVMs nested in a privileged container. |
 | `discovery` (profile `discovery`) | none | Nightly read-only discovery and sweep; writes reports to a volume. |
@@ -25,9 +25,9 @@ model is the heaviest part; pick a small `VED_MODEL`.
 ## Start
 
 ```bash
-git clone --recurse-submodules https://github.com/spiderth0n/SkilLabV1.git
-cd SkilLabV1 && git submodule foreach 'git checkout $(git config -f $toplevel/.gitmodules submodule.$name.branch)'
-git clone -b SkilLab-Ved-V1 https://github.com/spiderth0n/SkilLab-Ved.git ../SkilLab-Ved
+git clone -b SkilLabV2 --recurse-submodules https://github.com/spiderth0n/SkilLab.git
+cd SkilLab && git submodule foreach 'git checkout $(git config -f $toplevel/.gitmodules submodule.$name.branch)'
+git clone -b SkilLab-Ved-V2 https://github.com/spiderth0n/SkilLab-Ved.git ../SkilLab-Ved
 cd deploy/vps
 cp .env.example .env      # then fill in the keys yourself
 docker compose up -d --build

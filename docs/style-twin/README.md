@@ -1,8 +1,8 @@
 # Style-twin pipeline
 
-**Status: on SkilLabV1.** Capture now reads real sources (Router, hub, SkilLab-test, local git, SupTools outputs)
+**Status: on SkilLabV2.** Capture now reads real sources (Router, hub, SkilLab-test, local git, SupTools outputs)
 through their existing HTTP/CLI surfaces; sample data is kept only behind `--sample` and in tests.
-Nothing here is merged to the stable SkilLab repo, published or packaged.
+The pipeline on this branch reaches stable SkilLab only through pull requests; it is not published or packaged.
 
 The style-twin pipeline learns *how you work* (your style, not your content) from conversations and past work
 that you explicitly share, shows you what it found, and turns the parts you confirm into a custom skill draft
@@ -10,12 +10,12 @@ that routes like any other SkilLab skill.
 
 | Step | Where it lives | Branch | What it does |
 |---|---|---|---|
-| 1. SkilLab-capture | root `styletwin/capture/` | `SkilLabV1` repo, `main` | Reads only sources and items you opted in and listed, through real adapters for the existing HTTP/CLI doors (Router, hub, test, supporting tools), and extracts typed style signals with provenance. |
-| 2. SkilLab-modulator | root `styletwin/modulator/` | `SkilLabV1` repo, `main` | Builds a Style Profile (traits with confidence) and a Proficiency Vector, lists style conflicts, and proposes ranked candidate skills. |
-| 3. Router dashboard step | SkilLab-Router `skillab_router/styletwin.py`, `/v1/style-twin/...`, `skillab-router style-twin`, MCP tools, `/app/style-twin.html` | `SkilLab-Router-V1` | Shows the style summary, the deciphered prompting level and the ranked skills; lets you confirm or edit before packaging. |
-| 4. Custom package flow | SkilLab-hub `skillab_hub/styletwin_package.py` | `SkilLab-hub-V1` | Turns the confirmed skills and profile into a local draft skill (`SKILL.md` + `skill.yaml`) that becomes routable. Local draft only. |
+| 1. SkilLab-capture | root `styletwin/capture/` | `SkilLabV2` | Reads only sources and items you opted in and listed, through real adapters for the existing HTTP/CLI doors (Router, hub, test, supporting tools), and extracts typed style signals with provenance. |
+| 2. SkilLab-modulator | root `styletwin/modulator/` | `SkilLabV2` | Builds a Style Profile (traits with confidence) and a Proficiency Vector, lists style conflicts, and proposes ranked candidate skills. |
+| 3. Router dashboard step | SkilLab-Router `skillab_router/styletwin.py`, `/v1/style-twin/...`, `skillab-router style-twin`, MCP tools, `/app/style-twin.html` | `SkilLab-Router-V2` | Shows the style summary, the deciphered prompting level and the ranked skills; lets you confirm or edit before packaging. |
+| 4. Custom package flow | SkilLab-hub `skillab_hub/styletwin_package.py` | `SkilLab-hub-V2` | Turns the confirmed skills and profile into a local draft skill (`SKILL.md` + `skill.yaml`) that becomes routable. Local draft only. |
 
-Someone with no AI history has nothing to capture. For them I built [SkilLab-RAID](https://github.com/spiderth0n/SkilLab-RAID/tree/SkilLab-RAID-V1)
+Someone with no AI history has nothing to capture. For them I built [SkilLab-RAID](https://github.com/spiderth0n/SkilLab-RAID/tree/SkilLab-RAID-V2)
 (`raid/`): an interview, spoken by Ved or typed, whose answers become the same StyleSignals and go through the same modulator.
 
 ## Pipeline
@@ -91,4 +91,4 @@ and use of the existing audit log.
 
 ## Branches
 
-See [../V1-BRANCHES.md](../V1-BRANCHES.md) for the V1 branch of every SkilLab repo.
+See [../BRANCHES.md](../BRANCHES.md) for the branches of every SkilLab repo.

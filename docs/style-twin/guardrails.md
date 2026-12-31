@@ -1,6 +1,6 @@
 # Style-twin guardrails
 
-**Status: on SkilLabV1.** These rules apply to every step of the pipeline.
+**Status: on SkilLabV2.** These rules apply to every step of the pipeline.
 
 ## 1. Capture consent record
 
