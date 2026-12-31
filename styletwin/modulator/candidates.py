@@ -221,15 +221,24 @@ def rank_library(profile: StyleProfile, prof: ProficiencyVector, library: tuple[
         rel = total[sid] / top_total
         if rel >= 0.5:
             picked[sid] = max(picked.get(sid, 0.0), rel)
+            if sid not in best_trait:
+                best_t = max(((part(g, own, docs[sid]), t.kind) for t, (g, own) in zip(profile.traits, groups[:n_traits])), key=lambda x: x[0])
+                if best_t[0] > 0:
+                    best_trait[sid] = (rel, best_t[1])
     ranked = sorted(picked.items(), key=lambda kv: (-kv[1], -total[kv[0]] / top_total, kv[0]))
-    # A second skill for the same trait (same leading words in its name) only fills a spare slot.
+    # A second skill for the same observed trait (or same name family) only fills a spare slot.
     order: list[tuple[str, float]] = []
     spare: list[tuple[str, float]] = []
     families: set[str] = set()
+    seen_traits: set[str] = set()
     for sid, sc in ranked:
         fam = " ".join(_toks(names[sid])[:2]) or sid
-        (spare if fam in families else order).append((sid, sc))
+        tkind = best_trait[sid][1] if sid in best_trait else None
+        dup = (tkind in seen_traits) if tkind is not None else (fam in families)
+        (spare if dup else order).append((sid, sc))
         families.add(fam)
+        if tkind is not None:
+            seen_traits.add(tkind)
     order = (order + spare)[:limit]
     out = []
     for sid, sc in order:
