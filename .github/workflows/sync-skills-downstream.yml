@@ -1,0 +1,58 @@
+name: Sync Skills Submodule & Doc Counts
+
+on:
+  schedule:
+    - cron: "0 21 * * *"  # 02:30 IST nightly
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check upstream SkilLab-SKILLS head and count
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SKILLS_BRANCH: "main"
+        run: |
+          git config user.name "Replin Dev"
+          git config user.email "dev@example.com"
+          UPSTREAM_SHA=$(git ls-remote https://github.com/spiderth0n/SkilLab-SKILLS.git "refs/heads/$SKILLS_BRANCH" | cut -f1)
+          CURRENT_SHA=$(git rev-parse HEAD:skills)
+          COUNT=$(curl -fsSL "https://raw.githubusercontent.com/spiderth0n/SkilLab-SKILLS/$SKILLS_BRANCH/skills.manifest.json" | python3 -c "import json,sys; print(json.load(sys.stdin)['counts']['total'])")
+          echo "upstream=$UPSTREAM_SHA current=$CURRENT_SHA count=$COUNT"
+          git checkout -B sync/skills-pin-and-counts
+          if [ "$UPSTREAM_SHA" != "$CURRENT_SHA" ]; then
+            git update-index --cacheinfo "160000,$UPSTREAM_SHA,skills"
+          fi
+          python3 - "$COUNT" <<'PYEOF'
+          import re, sys
+          from pathlib import Path
+          count = int(sys.argv[1])
+          pat = re.compile(r"\b([1-9],\d{3}|[1-9]\d{3})(?!\+)(\s+skills\b)", re.IGNORECASE)
+          for rel in ("README.md", "index.html"):
+              p = Path(rel)
+              if not p.is_file(): continue
+              txt = p.read_text(encoding="utf-8")
+              new = pat.sub(lambda m: (f"{count:,}" if "," in m.group(1) else str(count)) + m.group(2) if int(m.group(1).replace(",","")) >= 1000 and not (2020 <= int(m.group(1).replace(",","")) <= 2035) else m.group(0), txt)
+              if new != txt: p.write_text(new, encoding="utf-8")
+          PYEOF
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Already up to date."
+            exit 0
+          fi
+          git add -A
+          git commit -m "Sync skills submodule pin ($UPSTREAM_SHA) and doc counts ($COUNT)"
+          git push -u origin sync/skills-pin-and-counts
+          if [ -z "$(gh pr list --head sync/skills-pin-and-counts --base main --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head sync/skills-pin-and-counts --title "Auto-sync: bump skills pin and doc counts ($COUNT)" --body "Automated downstream sync from SkilLab-SKILLS ($SKILLS_BRANCH @ $UPSTREAM_SHA, $COUNT skills). Review and merge manually."
+          fi
