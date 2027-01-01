@@ -27,6 +27,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Sanity check repo layout, gitmodules, and docs
+        shell: bash
         run: |
           python - <<'PYEOF'
           import configparser, pathlib
