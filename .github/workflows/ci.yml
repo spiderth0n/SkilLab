@@ -28,16 +28,16 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Sanity check repo layout, gitmodules, and docs
         run: |
-          python -c "
+          python - <<'PYEOF'
           import configparser, pathlib
-          root = pathlib.Path('.')
-          assert (root / 'README.md').is_file()
-          assert (root / 'index.html').is_file()
+          root = pathlib.Path(".")
+          assert (root / "README.md").is_file()
+          assert (root / "index.html").is_file()
           cp = configparser.ConfigParser()
-          cp.read(root / '.gitmodules', encoding='utf-8')
-          assert len(cp.sections()) >= 5, 'expected submodules'
-          print(f'OK: {len(cp.sections())} submodules declared')
-          "
+          cp.read(root / ".gitmodules", encoding="utf-8")
+          assert len(cp.sections()) >= 5, "expected submodules"
+          print(f"OK: {len(cp.sections())} submodules declared")
+          PYEOF
       - name: Shell syntax check (install.sh)
         if: runner.os != 'Windows'
         run: bash -n install.sh
@@ -54,11 +54,12 @@ jobs:
         run: git submodule update --init --depth 1 skills router
       - name: Verify skills manifest and router snapshot
         run: |
-          python -c "
+          python - <<'PYEOF'
           import gzip, json, pathlib
-          m = json.loads(pathlib.Path('skills/skills.manifest.json').read_text(encoding='utf-8'))
-          total = m['counts']['total']
-          assert total >= 1384, f'unexpected total: {total}'
-          cat = json.loads(gzip.decompress(pathlib.Path('router/src/skillab_router/data/catalog.json.gz').read_bytes()))
-          print(f'OK: skills={total}, router_snapshot={len(cat.get("skills", cat))}')
-          "
+          m = json.loads(pathlib.Path("skills/skills.manifest.json").read_text(encoding="utf-8"))
+          total = m["counts"]["total"]
+          assert total >= 1384, f"unexpected total: {total}"
+          cat = json.loads(gzip.decompress(pathlib.Path("router/src/skillab_router/data/catalog.json.gz").read_bytes()))
+          skills_list = cat["skills"] if isinstance(cat, dict) and "skills" in cat else cat
+          print(f"OK: skills={total}, router_snapshot={len(skills_list)}")
+          PYEOF
